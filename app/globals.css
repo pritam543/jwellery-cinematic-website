@@ -32,7 +32,7 @@ body {
 
 /* Prevent horizontal scrollbar during side-slide animations */
 html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Luxury card hover glow */
@@ -46,3 +46,4 @@ html, body {
   border-color: rgba(230, 201, 140, 0.75) !important;
   box-shadow: 0 20px 40px -15px rgba(230, 201, 140, 0.22);
 }
+
