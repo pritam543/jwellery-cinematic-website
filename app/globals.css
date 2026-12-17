@@ -29,3 +29,20 @@ body {
 
 
 
+
+/* Prevent horizontal scrollbar during side-slide animations */
+html, body {
+  overflow-x: hidden;
+}
+
+/* Luxury card hover glow */
+.luxury-hover {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s ease,
+              border-color 0.35s ease;
+}
+.luxury-hover:hover {
+  transform: translateY(-8px) scale(1.02);
+  border-color: rgba(230, 201, 140, 0.75) !important;
+  box-shadow: 0 20px 40px -15px rgba(230, 201, 140, 0.22);
+}

@@ -2,6 +2,7 @@
 
 import { useLenis } from "@/hooks/useLenis";
 import JewelryCanvas from "@/components/JewelryCanvas";
+import ScrollSideReveal from "@/components/ScrollSideReveal";
 
 const COLLECTIONS = [
   {
@@ -174,6 +175,7 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -246,6 +248,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -332,6 +335,7 @@ export default function Home() {
       {/* Added: Why Choose Us — Manufacturer Highlights */}
       <section className="w-full bg-[#1C1611] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25">
         <div className="mx-auto max-w-7xl">
+          <ScrollSideReveal direction="left">
           <div className="mb-12 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Direct From Workshop
@@ -341,34 +345,35 @@ export default function Home() {
             </h2>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            <div className="rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
+            <div className="luxury-hover rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C98C]">01 · Quality</p>
               <h3 className="mt-2 text-lg font-medium text-[#FAF5EC]">Hallmark-Grade Finishing</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">
                 Every ring, stud, and bridal set passes strict hand-polish and stone-setting inspection before dispatch.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
+            <div className="luxury-hover rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C98C]">02 · Custom</p>
               <h3 className="mt-2 text-lg font-medium text-[#FAF5EC]">Bespoke Bridal Orders</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">
                 Tailored sizing, metal finishes, and stone pairings crafted specifically for weddings and boutique collections.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
+            <div className="luxury-hover rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C98C]">03 · Pricing</p>
               <h3 className="mt-2 text-lg font-medium text-[#FAF5EC]">Direct Manufacturer Rates</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">
                 No middlemen markups — transparent wholesale pricing built for retailers, showrooms, and resellers.
               </p>
             </div>
-            <div className="rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
+            <div className="luxury-hover rounded-2xl border border-[#E6C98C]/25 bg-[#14100C] p-6 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#E6C98C]">04 · Supply</p>
               <h3 className="mt-2 text-lg font-medium text-[#FAF5EC]">Reliable Pan-India Dispatch</h3>
               <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">
                 Safe, cushioned packaging and timely bulk fulfillment across cities with dedicated order support.
               </p>
             </div>
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -376,6 +381,7 @@ export default function Home() {
       {/* Added: Signature Catalog Lookbook Grid */}
       <section className="w-full bg-[#14100C] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25">
         <div className="mx-auto max-w-7xl">
+          <ScrollSideReveal direction="right">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
@@ -400,7 +406,7 @@ export default function Home() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="group relative overflow-hidden rounded-2xl border border-[#E6C98C]/25 bg-[#1C1611]"
+                className="luxury-hover group relative overflow-hidden rounded-2xl border border-[#E6C98C]/25 bg-[#1C1611]"
               >
                 <img
                   src={item.img}
@@ -417,6 +423,7 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -424,6 +431,7 @@ export default function Home() {
       {/* Added: 4-Step Craftsmanship Process */}
       <section className="w-full bg-[#1C1611] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25/25">
         <div className="mx-auto max-w-7xl">
+          <ScrollSideReveal direction="left">
           <div className="mb-12 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Behind Every Piece
@@ -439,12 +447,13 @@ export default function Home() {
               { step: "03", title: "Hand Stone Setting", desc: "Artisans seat every solitaire, emerald, and accent stone firmly by hand for maximum sparkle." },
               { step: "04", title: "Final Polish & QC", desc: "Multi-stage buffing and strict workshop checks ensure a mirror finish ready for retail or bridal wear." },
             ].map((item) => (
-              <div key={item.step} className="rounded-2xl border border-[#E6C98C]/25 bg-[#251D16] p-6">
+              <div key={item.step} className="luxury-hover rounded-2xl border border-[#E6C98C]/25 bg-[#251D16] p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#E6C98C]">Step {item.step}</p>
                 <h3 className="mt-2 text-lg font-medium text-[#FAF5EC]">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">{item.desc}</p>
               </div>
             ))}
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -452,6 +461,7 @@ export default function Home() {
       {/* Added: Wholesale & Bridal FAQs */}
       <section className="w-full bg-[#15100C] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25/25">
         <div className="mx-auto max-w-4xl">
+          <ScrollSideReveal direction="right">
           <div className="mb-10 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Buyer Guide
@@ -467,17 +477,19 @@ export default function Home() {
               { q: "How should I care for my jewelry finish?", a: "Keep pieces in an airtight soft pouch away from direct perfume, sprays, and moisture. Wipe gently with a dry microfibre cloth after wear." },
               { q: "How can I request wholesale catalogue & pricing?", a: "Reach out directly via Instagram (@manikjewelcreation) with the collection name or SKU to receive current manufacturer rates and MOQ details." },
             ].map((faq) => (
-              <div key={faq.q} className="rounded-xl border border-[#E6C98C]/20 bg-[#1F1813] p-5">
+              <div key={faq.q} className="luxury-hover rounded-xl border border-[#E6C98C]/20 bg-[#1F1813] p-5">
                 <h3 className="text-base font-medium text-[#FAF5EC]">{faq.q}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">{faq.a}</p>
               </div>
             ))}
+          </ScrollSideReveal>
           </div>
         </div>
       </section>
 </main>
   );
 }
+
 
 
 
