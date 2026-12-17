@@ -175,7 +175,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -248,7 +247,6 @@ export default function Home() {
                 </div>
               </div>
             </div>
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -335,7 +333,6 @@ export default function Home() {
       {/* Added: Why Choose Us — Manufacturer Highlights */}
       <section className="w-full bg-[#1C1611] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25">
         <div className="mx-auto max-w-7xl">
-          <ScrollSideReveal direction="left">
           <div className="mb-12 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Direct From Workshop
@@ -373,7 +370,6 @@ export default function Home() {
                 Safe, cushioned packaging and timely bulk fulfillment across cities with dedicated order support.
               </p>
             </div>
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -381,7 +377,6 @@ export default function Home() {
       {/* Added: Signature Catalog Lookbook Grid */}
       <section className="w-full bg-[#14100C] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25">
         <div className="mx-auto max-w-7xl">
-          <ScrollSideReveal direction="right">
           <div className="mb-10 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
@@ -423,7 +418,6 @@ export default function Home() {
                 </div>
               </div>
             ))}
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -431,7 +425,6 @@ export default function Home() {
       {/* Added: 4-Step Craftsmanship Process */}
       <section className="w-full bg-[#1C1611] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25/25">
         <div className="mx-auto max-w-7xl">
-          <ScrollSideReveal direction="left">
           <div className="mb-12 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Behind Every Piece
@@ -453,7 +446,6 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">{item.desc}</p>
               </div>
             ))}
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
@@ -461,7 +453,6 @@ export default function Home() {
       {/* Added: Wholesale & Bridal FAQs */}
       <section className="w-full bg-[#15100C] px-6 py-20 md:px-14 lg:px-20 border-t border-[#E6C98C]/25/25">
         <div className="mx-auto max-w-4xl">
-          <ScrollSideReveal direction="right">
           <div className="mb-10 text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#E6C98C]">
               Buyer Guide
@@ -482,13 +473,13 @@ export default function Home() {
                 <p className="mt-2 text-sm leading-relaxed text-[#E3D5BE]">{faq.a}</p>
               </div>
             ))}
-          </ScrollSideReveal>
           </div>
         </div>
       </section>
 </main>
   );
 }
+
 
 
 
