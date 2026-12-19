@@ -47,3 +47,69 @@ html, body {
   box-shadow: 0 20px 40px -15px rgba(230, 201, 140, 0.22);
 }
 
+
+html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: clip; }
+
+
+/* === Heavy Luxury Jewelry Hover & Ambient Animations === */
+@keyframes jewelShimmer {
+  0% { transform: translateX(-140%) skewX(-18deg); }
+  100% { transform: translateX(240%) skewX(-18deg); }
+}
+
+@keyframes goldPulseGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(46, 104, 255, 0.08); }
+  50% { box-shadow: 0 0 28px 2px rgba(46, 104, 255, 0.28); }
+}
+
+.luxury-hover {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.45s ease,
+              border-color 0.45s ease;
+  will-change: transform, box-shadow;
+}
+
+.luxury-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(200, 220, 255, 0.22),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.luxury-hover:hover {
+  transform: translateY(-10px) scale(1.03) rotateX(1.5deg);
+  border-color: rgba(58, 116, 255, 0.9) !important;
+  box-shadow:
+    0 24px 48px -16px rgba(46, 104, 255, 0.35),
+    0 0 20px rgba(46, 104, 255, 0.18);
+}
+
+.luxury-hover:hover::after {
+  animation: jewelShimmer 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.stat-glow {
+  animation: goldPulseGlow 3.2s ease-in-out infinite;
+}
+
+.gallery-card img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), filter 0.5s ease;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.12);
+  filter: brightness(1.08) contrast(1.04);
+}
+
+
