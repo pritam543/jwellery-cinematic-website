@@ -19,7 +19,7 @@ export default function SapphireJourney() {
   }, []);
 
   return (
-    <section className="relative w-full h-screen min-h-[100dvh] overflow-hidden bg-[#020610]">
+    <section className="relative w-full h-screen min-h-[100dvh] overflow-hidden bg-[#0c0a07]">
       <iframe
         src="/sapheira-journey.html"
         title="Manik Jewel Creation — Signature Sapphire Journey"
@@ -29,3 +29,4 @@ export default function SapphireJourney() {
     </section>
   );
 }
+

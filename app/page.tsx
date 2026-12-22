@@ -2,21 +2,21 @@
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full bg-[#020610] text-[#e9edf5] overflow-x-clip">
+    <main className="min-h-screen w-full bg-[#FAF6F0] text-[#241C14] overflow-x-clip">
       {/* 1. Interactive 4-Section Sapphire Ring Journey */}
       <SapphireJourney />
 
       {/* 2. Brand Introduction & Signature Categories */}
-      <section id="collections" className="w-full bg-[#060d20] px-6 py-20 md:px-14 lg:px-20 border-t border-[#3a74ff]/25">
+      <section id="collections" className="w-full bg-[#F1E9DC] px-6 py-20 md:px-14 lg:px-20 border-t border-[#b89b5e]/25">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#5c8dff]">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8A6D3B]">
               Manik Jewel Creation · Indore
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-medium text-[#e9edf5] md:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#241C14] md:text-5xl">
               Exclusive Fine Jewelry Collections
             </h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#b9c0cf] md:text-base">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-[#665643] md:text-base">
               Crafted directly in our workshop for bridal buyers, boutiques, and retail showrooms across India — blending timeless heritage artistry with modern precision finishing.
             </p>
           </div>
@@ -46,15 +46,15 @@ export default function Home() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="luxury-hover rounded-2xl border border-[#3a74ff]/25 bg-[#020610] p-6"
+                className="luxury-hover rounded-2xl border border-[#b89b5e]/25 bg-[#FAF6F0] p-6"
               >
-                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#5c8dff]">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#8A6D3B]">
                   {item.tag}
                 </p>
-                <h3 className="mt-2 font-serif text-xl font-medium text-[#e9edf5]">
+                <h3 className="mt-2 font-serif text-xl font-medium text-[#241C14]">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-sm leading-relaxed text-[#b9c0cf]">
+                <p className="mt-3 text-sm leading-relaxed text-[#665643]">
                   {item.desc}
                 </p>
               </div>
@@ -64,18 +64,18 @@ export default function Home() {
       </section>
 
       {/* 3. Full Jewelry Gallery (12 Catalog Pieces) */}
-      <section className="w-full bg-[#020610] px-6 py-20 md:px-14 lg:px-20 border-t border-[#3a74ff]/20">
+      <section className="w-full bg-[#FAF6F0] px-6 py-20 md:px-14 lg:px-20 border-t border-[#b89b5e]/20">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#5c8dff]">
+              <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8A6D3B]">
                 Studio Lookbook
               </p>
-              <h2 className="mt-2 font-serif text-3xl font-medium text-[#e9edf5] md:text-5xl">
+              <h2 className="mt-2 font-serif text-3xl font-medium text-[#241C14] md:text-5xl">
                 Handcrafted Gallery
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-relaxed text-[#b9c0cf]">
+            <p className="max-w-md text-sm leading-relaxed text-[#665643]">
               Browse finished pieces straight from our production bench. Custom ring sizes, stone colours, and bulk showroom packs available on request.
             </p>
           </div>
@@ -97,18 +97,18 @@ export default function Home() {
             ].map((item) => (
               <div
                 key={item.title}
-                className="luxury-hover gallery-card group relative overflow-hidden rounded-2xl border border-[#3a74ff]/25 bg-[#060d20]"
+                className="luxury-hover gallery-card group relative overflow-hidden rounded-2xl border border-[#b89b5e]/25 bg-[#F1E9DC]"
               >
                 <img
                   src={item.img}
                   alt={item.title}
                   className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#020610]/95 via-[#020610]/45 to-transparent p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#5c8dff]">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B140E]/90 via-[#1B140E]/40 to-transparent p-4">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6CF98]">
                     {item.tag}
                   </p>
-                  <p className="mt-0.5 text-sm font-medium text-[#e9edf5] md:text-base">
+                  <p className="mt-0.5 text-sm font-medium text-[#FAF6F0] md:text-base">
                     {item.title}
                   </p>
                 </div>
@@ -119,13 +119,13 @@ export default function Home() {
       </section>
 
       {/* 4. 4-Step Craftsmanship Process */}
-      <section id="collections" className="w-full bg-[#060d20] px-6 py-20 md:px-14 lg:px-20 border-t border-[#3a74ff]/25">
+      <section id="collections" className="w-full bg-[#F1E9DC] px-6 py-20 md:px-14 lg:px-20 border-t border-[#b89b5e]/25">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#5c8dff]">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8A6D3B]">
               Behind Every Piece
             </p>
-            <h2 className="mt-3 font-serif text-3xl font-medium text-[#e9edf5] md:text-4xl">
+            <h2 className="mt-3 font-serif text-3xl font-medium text-[#241C14] md:text-4xl">
               From Sketch to Signature Finish
             </h2>
           </div>
@@ -139,15 +139,15 @@ export default function Home() {
             ].map((item) => (
               <div
                 key={item.step}
-                className="luxury-hover rounded-2xl border border-[#3a74ff]/25 bg-[#020610] p-6"
+                className="luxury-hover rounded-2xl border border-[#b89b5e]/25 bg-[#FAF6F0] p-6"
               >
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#5c8dff]">
+                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#8A6D3B]">
                   Step {item.step}
                 </p>
-                <h3 className="mt-2 text-lg font-medium text-[#e9edf5]">
+                <h3 className="mt-2 text-lg font-medium text-[#241C14]">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#b9c0cf]">
+                <p className="mt-2 text-sm leading-relaxed text-[#665643]">
                   {item.desc}
                 </p>
               </div>
@@ -157,7 +157,7 @@ export default function Home() {
       </section>
 
       {/* 5. Workshop Stats Strip */}
-      <section className="w-full bg-[#020610] px-6 py-16 md:px-14 lg:px-20 border-t border-[#3a74ff]/20">
+      <section className="w-full bg-[#FAF6F0] px-6 py-16 md:px-14 lg:px-20 border-t border-[#b89b5e]/20">
         <div className="mx-auto grid max-w-6xl grid-cols-2 gap-6 text-center md:grid-cols-4">
           {[
             { num: "500+", label: "Catalog Designs" },
@@ -167,12 +167,12 @@ export default function Home() {
           ].map((stat) => (
             <div
               key={stat.label}
-              className="luxury-hover stat-glow rounded-2xl border border-[#3a74ff]/20 bg-[#060d20] p-6"
+              className="luxury-hover stat-glow rounded-2xl border border-[#b89b5e]/20 bg-[#F1E9DC] p-6"
             >
-              <p className="font-serif text-3xl font-semibold text-[#5c8dff] md:text-4xl">
+              <p className="font-serif text-3xl font-semibold text-[#8A6D3B] md:text-4xl">
                 {stat.num}
               </p>
-              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#b9c0cf]">
+              <p className="mt-2 text-xs uppercase tracking-[0.2em] text-[#665643]">
                 {stat.label}
               </p>
             </div>
@@ -181,13 +181,13 @@ export default function Home() {
       </section>
 
       {/* 6. Buyer Testimonials & FAQs */}
-      <section id="collections" className="w-full bg-[#060d20] px-6 py-20 md:px-14 lg:px-20 border-t border-[#3a74ff]/25">
+      <section id="collections" className="w-full bg-[#F1E9DC] px-6 py-20 md:px-14 lg:px-20 border-t border-[#b89b5e]/25">
         <div className="mx-auto max-w-6xl">
           <div className="mb-14 text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#5c8dff]">
+            <p className="text-xs font-semibold uppercase tracking-[0.28em] text-[#8A6D3B]">
               Buyer Guide
             </p>
-            <h2 className="mt-2 font-serif text-3xl font-medium text-[#e9edf5] md:text-4xl">
+            <h2 className="mt-2 font-serif text-3xl font-medium text-[#241C14] md:text-4xl">
               Frequently Asked Questions
             </h2>
           </div>
@@ -213,12 +213,12 @@ export default function Home() {
             ].map((faq) => (
               <div
                 key={faq.q}
-                className="luxury-hover rounded-2xl border border-[#3a74ff]/20 bg-[#020610] p-6"
+                className="luxury-hover rounded-2xl border border-[#b89b5e]/20 bg-[#FAF6F0] p-6"
               >
-                <h3 className="text-base font-medium text-[#e9edf5]">
+                <h3 className="text-base font-medium text-[#241C14]">
                   {faq.q}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#b9c0cf]">
+                <p className="mt-2 text-sm leading-relaxed text-[#665643]">
                   {faq.a}
                 </p>
               </div>
@@ -228,23 +228,23 @@ export default function Home() {
       </section>
 
       {/* 7. Rich Full-Width Luxury Footer */}
-      <footer className="w-full bg-[#01040b] px-6 pt-16 pb-10 md:px-14 lg:px-20 border-t border-[#3a74ff]/30 text-[#e9edf5]">
+      <footer className="w-full bg-[#EAE0CF] px-6 pt-16 pb-10 md:px-14 lg:px-20 border-t border-[#b89b5e]/30 text-[#241C14]">
         <div className="mx-auto max-w-7xl">
           <div className="grid gap-10 md:grid-cols-4">
             <div>
-              <h3 className="font-serif text-2xl font-semibold text-[#5c8dff]">
+              <h3 className="font-serif text-2xl font-semibold text-[#8A6D3B]">
                 Manik Jewel Creation
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#b9c0cf]">
+              <p className="mt-3 text-sm leading-relaxed text-[#665643]">
                 Indore-based manufacturer of exclusive fine jewelry. Custom bridal sets, hand-set solitaires, and wholesale showroom supply across India.
               </p>
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#5c8dff]">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8A6D3B]">
                 Collections
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#b9c0cf]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#665643]">
                 <li>Bridal Heritage Sets</li>
                 <li>Oval &amp; Halo Solitaires</li>
                 <li>Men&apos;s Statement Bands</li>
@@ -254,10 +254,10 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#5c8dff]">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8A6D3B]">
                 Wholesale &amp; Care
               </h4>
-              <ul className="mt-4 space-y-2.5 text-sm text-[#b9c0cf]">
+              <ul className="mt-4 space-y-2.5 text-sm text-[#665643]">
                 <li>Direct Manufacturer Rates</li>
                 <li>Hallmark-Grade QC</li>
                 <li>Secure Pan-India Dispatch</li>
@@ -267,24 +267,24 @@ export default function Home() {
             </div>
 
             <div>
-              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#5c8dff]">
+              <h4 className="text-xs font-semibold uppercase tracking-[0.24em] text-[#8A6D3B]">
                 Connect With Us
               </h4>
-              <p className="mt-4 text-sm text-[#b9c0cf]">
+              <p className="mt-4 text-sm text-[#665643]">
                 Indore, Madhya Pradesh, India
               </p>
               <a
                 href="https://instagram.com/manikjewelcreation"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center rounded-full border border-[#b89b5e] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#5c8dff] transition hover:bg-[#1e3a8a] hover:text-white"
+                className="mt-4 inline-flex items-center rounded-full border border-[#b89b5e] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#8A6D3B] transition hover:bg-[#8A6D3B] hover:text-[#FAF6F0]"
               >
                 @manikjewelcreation
               </a>
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#3a74ff]/15 pt-6 text-xs text-[#b9c0cf]/80 md:flex-row">
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-[#b89b5e]/15 pt-6 text-xs text-[#665643]/80 md:flex-row">
             <p>© 2026 Manik Jewel Creation. All rights reserved.</p>
             <p>Crafted for Retailers, Showrooms &amp; Bridal Buyers</p>
           </div>
@@ -293,6 +293,8 @@ export default function Home() {
     </main>
   );
 }
+
+
 
 
 
