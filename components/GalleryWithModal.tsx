@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState, MouseEvent } from "react";
+import { useEffect, useRef, useState, MouseEvent } from "react";
 
 interface GalleryManifest {
   photos: string[];
@@ -23,20 +23,23 @@ export default function GalleryWithModal() {
   const [reels, setReels] = useState<string[]>([]);
   const [selected, setSelected] = useState<string | null>(null);
   const [showAll, setShowAll] = useState(false);
+  const [activeAudioReel, setActiveAudioReel] = useState<number | null>(null);
+  const [playingReel, setPlayingReel] = useState<number | null>(null);
   const [zoomOrigin, setZoomOrigin] = useState({ x: 50, y: 50 });
   const [isZoomed, setIsZoomed] = useState(false);
+  const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
   useEffect(() => {
     fetch("/gallery-manifest.json")
       .then((res) => res.json())
       .then((data: GalleryManifest) => {
-        setPhotos(data.photos || []);
+        const cleanPhotos = (data.photos || []).filter((p) => !p.toLowerCase().includes("manik-logo"));
+        setPhotos(cleanPhotos);
         setReels(data.reels || []);
       })
       .catch(() => {});
   }, []);
 
-  // Lock body scroll when full gallery overlay or product modal is open
   useEffect(() => {
     if (showAll || selected) {
       document.body.style.overflow = "hidden";
@@ -47,6 +50,47 @@ export default function GalleryWithModal() {
       document.body.style.overflow = "";
     };
   }, [showAll, selected]);
+
+  // Ek time par sirf 1 reel ka audio on rahega, baaki automatically mute
+  const toggleReelSound = (idx: number) => {
+    const isSame = activeAudioReel === idx;
+    const nextAudio = isSame ? null : idx;
+    setActiveAudioReel(nextAudio);
+
+    videoRefs.current.forEach((vid, i) => {
+      if (!vid) return;
+      if (i === nextAudio) {
+        vid.muted = false;
+        vid.play().catch(() => {});
+        setPlayingReel(i);
+      } else {
+        vid.muted = true;
+      }
+    });
+  };
+
+  // Click on reel video: play/pause + baaki reels ki voice band
+  const toggleReelPlay = (idx: number) => {
+    const vid = videoRefs.current[idx];
+    if (!vid) return;
+
+    if (vid.paused) {
+      videoRefs.current.forEach((v, i) => {
+        if (!v) return;
+        if (i === idx) {
+          v.muted = activeAudioReel !== idx;
+          v.play().catch(() => {});
+        } else {
+          v.muted = true;
+        }
+      });
+      setPlayingReel(idx);
+    } else {
+      vid.pause();
+      if (activeAudioReel === idx) setActiveAudioReel(null);
+      setPlayingReel(null);
+    }
+  };
 
   const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
@@ -66,29 +110,74 @@ export default function GalleryWithModal() {
 
   return (
     <div className="space-y-12">
-      {/* Studio Reels Row */}
+      {/* Smart Studio Reels Row (Mobile & PC responsive + single active audio) */}
       {reels.length > 0 && (
         <div id="studio-reels">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.26em] text-[#8A6D3B]">
-            Studio Reels
-          </p>
-          <div className="flex gap-4 overflow-x-auto pb-4">
-            {reels.map((src) => (
-              <div
-                key={src}
-                className="luxury-hover relative h-[480px] w-[275px] shrink-0 overflow-hidden rounded-2xl border border-[#B89B5E]/40 bg-[#1F1914]"
-              >
-                <video
-                  src={src}
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                  controls
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            ))}
+          <div className="mb-4 flex items-center justify-between">
+            <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#8A6D3B]">
+              Studio Reels
+            </p>
+            <span className="text-[11px] text-[#665643]">
+              Tap sound icon to listen
+            </span>
+          </div>
+
+          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 scrollbar-thin">
+            {reels.map((src, idx) => {
+              const isSoundOn = activeAudioReel === idx;
+              return (
+                <div
+                  key={src}
+                  className="luxury-hover relative h-[410px] w-[235px] shrink-0 snap-start overflow-hidden rounded-2xl border border-[#B89B5E]/40 bg-[#1F1914] sm:h-[460px] sm:w-[265px] md:h-[480px] md:w-[275px]"
+                >
+                  <video
+                    ref={(el) => {
+                      videoRefs.current[idx] = el;
+                    }}
+                    src={src}
+                    autoPlay
+                    loop
+                    muted={!isSoundOn}
+                    playsInline
+                    onClick={() => toggleReelPlay(idx)}
+                    onPlay={() => setPlayingReel(idx)}
+                    className="h-full w-full cursor-pointer object-cover"
+                  />
+
+                  {/* Bottom Subtle Gradient */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/70 to-transparent" />
+
+                  {/* Play/Pause Badge */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleReelPlay(idx);
+                    }}
+                    aria-label="Play or pause reel"
+                    className="absolute bottom-3 left-3 flex h-9 w-9 items-center justify-center rounded-full border border-[#E6CF98]/50 bg-black/55 text-xs text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#8A6D3B]"
+                  >
+                    {playingReel === idx ? "❚❚" : "▶"}
+                  </button>
+
+                  {/* Single-Active Sound Toggle Button */}
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      toggleReelSound(idx);
+                    }}
+                    aria-label={isSoundOn ? "Mute reel" : "Unmute reel"}
+                    className={`absolute bottom-3 right-3 flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-medium backdrop-blur-sm transition ${
+                      isSoundOn
+                        ? "border-[#E6CF98] bg-[#8A6D3B] text-[#FAF6F0]"
+                        : "border-[#E6CF98]/40 bg-black/55 text-[#FAF6F0] hover:bg-[#8A6D3B]/80"
+                    }`}
+                  >
+                    <span>{isSoundOn ? "🔊" : "🔇"}</span>
+                    <span>{isSoundOn ? "On" : "Mute"}</span>
+                  </button>
+                </div>
+              );
+            })}
           </div>
         </div>
       )}
@@ -125,7 +214,6 @@ export default function GalleryWithModal() {
             ))}
           </div>
 
-          {/* View All Button */}
           {photos.length > 8 && (
             <div className="mt-10 flex justify-center">
               <button
@@ -148,10 +236,7 @@ export default function GalleryWithModal() {
 
       {/* Smooth Animated Full-Screen "View All" Gallery Overlay */}
       {showAll && (
-        <div
-          className="fixed inset-0 z-40 overflow-y-auto bg-[#FAF6F0]/98 backdrop-blur-md animate-[galleryOverlayIn_0.38s_cubic-bezier(0.22,1,0.36,1)_forwards]"
-        >
-          {/* Sticky Header */}
+        <div className="fixed inset-0 z-40 overflow-y-auto bg-[#FAF6F0]/98 backdrop-blur-md animate-[galleryOverlayIn_0.38s_cubic-bezier(0.22,1,0.36,1)_forwards]">
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#B89B5E]/30 bg-[#FAF6F0]/95 px-6 py-4 backdrop-blur-md md:px-12">
             <div>
               <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8A6D3B]">
@@ -170,7 +255,6 @@ export default function GalleryWithModal() {
             </button>
           </div>
 
-          {/* All Photos Masonry Grid with Staggered Fade-Up Animation */}
           <div className="mx-auto max-w-7xl px-4 py-8 md:px-10 md:py-12">
             <div className="columns-2 gap-4 sm:columns-3 lg:columns-4 md:gap-6">
               {photos.map((src, i) => (
@@ -223,7 +307,6 @@ export default function GalleryWithModal() {
               ✕
             </button>
 
-            {/* Left: Interactive Zoomable Image (gentle 1.55x) */}
             <div
               className="relative flex max-h-[75vh] items-center justify-center overflow-hidden bg-[#F1E9DC] cursor-zoom-in"
               onMouseEnter={() => setIsZoomed(true)}
@@ -244,7 +327,6 @@ export default function GalleryWithModal() {
               </span>
             </div>
 
-            {/* Right: Side Jewelry Details */}
             <div className="flex flex-col justify-center p-8 md:p-10">
               <p className="text-xs font-semibold uppercase tracking-[0.26em] text-[#8A6D3B]">
                 Manik Jewel Creation • Indore

@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, TouchEvent } from "react";
 
 const SLIDE_TEXT = [
   {
@@ -33,12 +33,13 @@ const SLIDE_TEXT = [
 export default function RightToLeftSlideshow() {
   const [photos, setPhotos] = useState<string[]>([]);
   const [active, setActive] = useState(0);
+  const touchStartX = useRef<number | null>(null);
 
   useEffect(() => {
     fetch("/gallery-manifest.json")
       .then((res) => res.json())
       .then((data: { photos?: string[] }) => {
-        const list = data.photos || [];
+        const list = (data.photos || []).filter((p) => !p.toLowerCase().includes("manik-logo"));
         if (list.length > 0) {
           const picks: string[] = [];
           const step = Math.max(1, Math.floor(list.length / 5));
@@ -55,7 +56,7 @@ export default function RightToLeftSlideshow() {
     if (photos.length === 0) return;
     const timer = setInterval(() => {
       setActive((prev) => (prev + 1) % photos.length);
-    }, 4500);
+    }, 5000);
     return () => clearInterval(timer);
   }, [photos.length]);
 
@@ -64,9 +65,24 @@ export default function RightToLeftSlideshow() {
   const prevSlide = () => setActive((prev) => (prev - 1 + photos.length) % photos.length);
   const nextSlide = () => setActive((prev) => (prev + 1) % photos.length);
 
+  const handleTouchStart = (e: TouchEvent<HTMLElement>) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+
+  const handleTouchEnd = (e: TouchEvent<HTMLElement>) => {
+    if (touchStartX.current === null) return;
+    const diff = touchStartX.current - e.changedTouches[0].clientX;
+    if (diff > 45) nextSlide();
+    else if (diff < -45) prevSlide();
+    touchStartX.current = null;
+  };
+
   return (
-    <section className="relative w-full overflow-hidden bg-[#18130E]">
-      {/* Full-Width Edge-to-Edge Slides Track */}
+    <section
+      className="relative w-full overflow-hidden bg-[#18130E]"
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+    >
       <div
         className="flex transition-transform duration-700 ease-in-out"
         style={{ transform: `translateX(-${active * 100}%)` }}
@@ -76,40 +92,39 @@ export default function RightToLeftSlideshow() {
           return (
             <div
               key={`${src}-${i}`}
-              className="relative h-[440px] w-full shrink-0 overflow-hidden sm:h-[500px] md:h-[560px]"
+              className="relative min-h-[540px] w-full shrink-0 overflow-hidden sm:min-h-[560px] md:h-[560px] md:min-h-0"
             >
-              {/* Soft Blurred Ambient Background (no empty side bars) */}
+              {/* Soft Blurred Ambient Background */}
               <img
                 src={src}
                 alt=""
                 aria-hidden="true"
                 className="absolute inset-0 h-full w-full scale-110 object-cover blur-2xl opacity-45"
               />
-              {/* Dark Luxury Tint so text & jewelry pop */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#18130E]/92 via-[#18130E]/65 to-[#18130E]/35" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#18130E]/95 via-[#18130E]/65 to-[#18130E]/45 md:bg-gradient-to-r md:from-[#18130E]/92 md:via-[#18130E]/65 md:to-[#18130E]/35" />
 
-              {/* Content Grid: Left Text | Right FULL Uncropped Jewelry Item */}
-              <div className="relative z-10 mx-auto grid h-full max-w-7xl items-center gap-6 px-8 py-10 md:grid-cols-12 md:px-16">
-                <div className="md:col-span-6">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#E6CF98]">
+              {/* Mobile: Image Top, Text Bottom | Desktop: Text Left, Image Right */}
+              <div className="relative z-10 mx-auto flex h-full max-w-7xl flex-col-reverse items-center justify-center gap-5 px-5 pt-8 pb-14 text-center md:grid md:grid-cols-12 md:gap-8 md:px-16 md:py-10 md:text-left">
+                <div className="w-full md:col-span-6">
+                  <p className="text-[10px] font-semibold uppercase tracking-[0.26em] text-[#E6CF98] md:text-[11px]">
                     {copy.tag}
                   </p>
-                  <h2 className="mt-3 font-serif text-3xl font-medium leading-tight text-[#FAF6F0] sm:text-4xl md:text-5xl">
+                  <h2 className="mt-2 font-serif text-2xl font-medium leading-tight text-[#FAF6F0] sm:text-3xl md:mt-3 md:text-5xl">
                     {copy.title}
                   </h2>
-                  <p className="mt-4 max-w-md text-sm leading-relaxed text-[#E3D5BE] md:text-base">
+                  <p className="mx-auto mt-3 max-w-md text-xs leading-relaxed text-[#E3D5BE] sm:text-sm md:mx-0 md:mt-4 md:text-base">
                     {copy.desc}
                   </p>
                   <a
                     href="#collections"
-                    className="mt-7 inline-flex w-fit items-center rounded-full border border-[#E6CF98]/80 bg-[#18130E]/40 px-7 py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914]"
+                    className="mt-5 inline-flex w-fit items-center rounded-full border border-[#E6CF98]/80 bg-[#18130E]/45 px-6 py-2.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914] md:mt-7 md:px-7 md:text-xs"
                   >
                     Explore Gallery
                   </a>
                 </div>
 
-                {/* FULL Uncropped Image */}
-                <div className="flex h-[240px] items-center justify-center sm:h-[320px] md:col-span-6 md:h-[460px]">
+                {/* FULL Uncropped Jewelry Item */}
+                <div className="flex h-[240px] w-full items-center justify-center sm:h-[300px] md:col-span-6 md:h-[460px]">
                   <img
                     src={src}
                     alt={copy.title}
@@ -126,27 +141,27 @@ export default function RightToLeftSlideshow() {
       <button
         onClick={prevSlide}
         aria-label="Previous slide"
-        className="absolute left-3 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-[#E6CF98]/60 bg-[#18130E]/60 text-xl text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914]"
+        className="absolute left-2 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#E6CF98]/60 bg-[#18130E]/60 text-lg text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914] md:left-4 md:h-11 md:w-11 md:text-xl"
       >
         ‹
       </button>
       <button
         onClick={nextSlide}
         aria-label="Next slide"
-        className="absolute right-3 top-1/2 z-20 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full border border-[#E6CF98]/60 bg-[#18130E]/60 text-xl text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914]"
+        className="absolute right-2 top-1/2 z-20 -translate-y-1/2 flex h-9 w-9 items-center justify-center rounded-full border border-[#E6CF98]/60 bg-[#18130E]/60 text-lg text-[#FAF6F0] backdrop-blur-sm transition hover:bg-[#B89B5E] hover:text-[#1F1914] md:right-4 md:h-11 md:w-11 md:text-xl"
       >
         ›
       </button>
 
       {/* Bottom Progress Dots */}
-      <div className="absolute bottom-5 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
+      <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2 md:bottom-5">
         {photos.map((_, idx) => (
           <button
             key={idx}
             onClick={() => setActive(idx)}
             aria-label={`Go to slide ${idx + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              idx === active ? "w-8 bg-[#E6CF98]" : "w-2 bg-[#FAF6F0]/50 hover:bg-[#FAF6F0]/90"
+            className={`h-1.5 rounded-full transition-all duration-300 md:h-2 ${
+              idx === active ? "w-7 bg-[#E6CF98] md:w-8" : "w-1.5 bg-[#FAF6F0]/50 hover:bg-[#FAF6F0]/90 md:w-2"
             }`}
           />
         ))}
