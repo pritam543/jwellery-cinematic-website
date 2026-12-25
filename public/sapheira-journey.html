@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>Manik Jewel Creation — Signature Sapphire Journey</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23b89b5e' d='M12 1l2.8 8.2L23 12l-8.2 2.8L12 23l-2.8-8.2L1 12l8.2-2.8z'/></svg>" />
+<title>Manik Jewel Creation — Signature Ring Journey</title>
+<link rel="icon" href="/manik-logo.jpeg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400..900&display=block" rel="stylesheet" />
@@ -12,12 +12,11 @@
   :root {
     --dark: #1F1914;
     --light: #FAF6F0;
-    --ink: #1c1610;
-    --accent: #8a6d3b;
-    --grey: #cfc5b4;
-    --gold: #b89b5e;
-    --card-bg: #261F18;
-    --body: #5c5243;
+    --ink: #241C14;
+    --accent: #8A6D3B;
+    --gold: #B89B5E;
+    --grey: #CFC5B4;
+    --body: #5C5243;
     --s: 1;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -31,477 +30,346 @@
     -webkit-font-smoothing: antialiased;
     touch-action: none;
   }
-  .stage {
-    position: fixed;
-    inset: 0;
-    overflow: hidden;
-    background: var(--dark);
-  }
-  .sec {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-    will-change: transform;
-  }
-  .sec-dark { background: var(--dark); color: #fff; }
+  .stage { position: fixed; inset: 0; overflow: hidden; background: var(--dark); }
+  .sec { position: absolute; inset: 0; overflow: hidden; will-change: transform; }
+  .sec-dark { background: var(--dark); color: #FAF6F0; }
   .sec-light { background: var(--light); color: var(--ink); }
-  .frame {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: 0 0;
-    will-change: transform;
-  }
-  .top-layer {
-    position: fixed;
-    inset: 0;
-    z-index: 5;
-    pointer-events: none;
-    overflow: hidden;
-  }
+  .frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+  .top-layer { position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden; }
+
   /* Fixed Nav */
   nav.top-nav {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 9;
-    pointer-events: none;
-    color: #fff;
-    will-change: opacity;
+    position: fixed; inset: 0 0 auto 0; z-index: 9;
+    pointer-events: auto; color: #FAF6F0;
+    transition: color 0.25s ease;
   }
-  nav.top-nav a, nav.top-nav button { pointer-events: auto; }
-    nav.top-nav.nav-dark { color: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-logo { color: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-logo svg { fill: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-links a { color: #8a6d3b; }
-  nav.top-nav.nav-dark .icon-btn { border-color: rgba(138,109,59,.85); color: #8a6d3b; }
-  nav.top-nav.nav-dark .icon-btn:hover { background: #8a6d3b; color: #fff; }
-  nav.top-nav { transition: opacity 0.25s ease, color 0.25s ease; }
+  nav.top-nav.nav-dark { color: #8A6D3B; }
+  nav.top-nav.nav-dark .nav-logo,
+  nav.top-nav.nav-dark .nav-links a { color: #8A6D3B; }
+  nav.top-nav.nav-dark .nav-logo svg { fill: #8A6D3B; }
+  nav.top-nav.nav-dark .icon-btn { border-color: rgba(138,109,59,.75); color: #8A6D3B; }
+  nav.top-nav.nav-dark .icon-btn:hover { background: #8A6D3B; color: #FAF6F0; }
+
   .nav-logo {
-    position: absolute;
-    left: calc(46px * var(--s));
-    top: calc(46px * var(--s));
-    transform: translateY(-50%);
-    display: flex;
-    align-items: center;
-    gap: 0.4em;
-    font-size: calc(28px * var(--s));
-    font-weight: 700;
-    letter-spacing: -0.01em;
-    color: #fff;
-    text-decoration: none;
-    white-space: nowrap;
+    position: absolute; left: calc(46px * var(--s)); top: calc(42px * var(--s));
+    transform: translateY(-50%); display: flex; align-items: center; gap: 0.4em;
+    font-size: calc(21px * var(--s)); font-weight: 700; color: #FAF6F0; text-decoration: none; white-space: nowrap;
   }
-  .nav-logo svg { width: 0.85em; height: 0.85em; fill: #fff; flex-shrink: 0; }
+  .nav-logo svg { width: 0.85em; height: 0.85em; fill: #FAF6F0; }
   .nav-links {
-    position: absolute;
-    left: 50%;
-    top: calc(46px * var(--s));
-    transform: translate(-50%, -50%);
-    display: flex;
-    gap: calc(52px * var(--s));
-    list-style: none;
+    position: absolute; left: 50%; top: calc(42px * var(--s));
+    transform: translate(-50%, -50%); display: flex; gap: calc(46px * var(--s)); list-style: none;
   }
   .nav-links a {
-    color: #fff;
-    text-decoration: none;
-    font-size: calc(18px * var(--s));
-    letter-spacing: 0.02em;
-    opacity: 0.82;
-    transition: opacity 0.25s;
-    white-space: nowrap;
+    color: #FAF6F0; text-decoration: none; font-size: calc(17px * var(--s));
+    opacity: 0.88; transition: opacity 0.2s; white-space: nowrap;
   }
-  .nav-links a.active, .nav-links a:hover { opacity: 1; }
+  .nav-links a:hover { opacity: 1; }
   .nav-icons {
-    position: absolute;
-    right: calc(46px * var(--s));
-    top: calc(46px * var(--s));
-    transform: translateY(-50%);
-    display: flex;
-    gap: calc(12px * var(--s));
+    position: absolute; right: calc(46px * var(--s)); top: calc(42px * var(--s));
+    transform: translateY(-50%); display: flex; gap: calc(10px * var(--s));
   }
   .icon-btn {
-    width: calc(40px * var(--s));
-    height: calc(40px * var(--s));
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.85);
-    background: transparent;
-    color: #fff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background 0.25s, color 0.25s;
+    width: calc(38px * var(--s)); height: calc(38px * var(--s));
+    border-radius: 50%; border: 1px solid rgba(250,246,240,.8);
+    background: transparent; color: #FAF6F0; display: grid; place-items: center; cursor: pointer;
   }
-  .icon-btn:hover { background: #fff; color: var(--dark); }
   .icon-btn svg { width: 46%; height: 46%; }
 
-  body.mob   nav.top-nav.nav-dark { color: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-logo { color: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-logo svg { fill: #8a6d3b; }
-  nav.top-nav.nav-dark .nav-links a { color: #8a6d3b; }
-  nav.top-nav.nav-dark .icon-btn { border-color: rgba(138,109,59,.85); color: #8a6d3b; }
-  nav.top-nav.nav-dark .icon-btn:hover { background: #8a6d3b; color: #fff; }
-  nav.top-nav { transition: opacity 0.25s ease, color 0.25s ease; }
-  .nav-logo {
-    left: calc(20px * var(--s));
-    top: calc(32px * var(--s));
-    font-size: calc(19px * var(--s));
+  /* Tanishq-style Categories Bar */
+  .cat-nav-bar {
+    position: fixed; left: 50%; top: calc(86px * var(--s));
+    transform: translateX(-50%); z-index: 10;
+    display: flex; gap: calc(26px * var(--s));
+    padding: calc(7px * var(--s)) calc(22px * var(--s));
+    border-radius: 999px;
+    background: rgba(31, 25, 20, 0.6);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(230, 207, 152, 0.35);
+    transition: background 0.25s ease, border-color 0.25s ease;
   }
-  body.mob .nav-icons {
-    right: calc(20px * var(--s));
-    top: calc(32px * var(--s));
-    gap: calc(8px * var(--s));
+  nav.top-nav.nav-dark ~ .cat-nav-bar {
+    background: rgba(250, 246, 240, 0.88);
+    border-color: rgba(138, 109, 59, 0.4);
   }
+  .cat-nav-item {
+    position: relative; color: #FAF6F0; font-size: calc(12px * var(--s));
+    letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; padding: calc(3px * var(--s)) 0;
+  }
+  nav.top-nav.nav-dark ~ .cat-nav-bar .cat-nav-item { color: #241C14; }
+  .cat-nav-item:hover { color: #E6CF98; }
+  nav.top-nav.nav-dark ~ .cat-nav-bar .cat-nav-item:hover { color: #8A6D3B; }
+  .cat-preview {
+    position: absolute; left: 50%; top: calc(100% + 12px);
+    transform: translateX(-50%) translateY(8px) scale(0.95);
+    width: 180px; background: #1F1914; border: 1px solid rgba(230, 207, 152, 0.55);
+    border-radius: 14px; padding: 7px; box-shadow: 0 20px 40px rgba(0,0,0,.45);
+    opacity: 0; pointer-events: none; transition: opacity 0.22s ease, transform 0.25s ease; text-align: center;
+  }
+  .cat-nav-item:hover .cat-preview { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); pointer-events: auto; }
+  .cat-preview img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 9px; display: block; }
+  .cat-preview span { display: block; margin-top: 6px; font-size: 11px; letter-spacing: 0.1em; color: #E6CF98; }
+
+  body.mob .nav-logo { left: calc(18px * var(--s)); top: calc(30px * var(--s)); font-size: calc(18px * var(--s)); }
+  body.mob .nav-icons { right: calc(18px * var(--s)); top: calc(30px * var(--s)); }
   body.mob .icon-btn { width: calc(30px * var(--s)); height: calc(30px * var(--s)); }
-  body.mob .nav-links {
-    top: calc(70px * var(--s));
-    gap: calc(16px * var(--s));
-  }
+  body.mob .nav-links { top: calc(66px * var(--s)); gap: calc(14px * var(--s)); }
   body.mob .nav-links a { font-size: calc(12px * var(--s)); }
+  body.mob .cat-nav-bar { display: none; }
 
   /* Section 1: Hero */
   .ghost-word {
-    position: absolute;
-    left: 0;
-    width: 100%;
-    top: 128px;
-    text-align: center;
-    font-size: 168px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.02em;
-    background: linear-gradient(180deg, #e6cf98 0%, #b89b5e 45%, #7a5e2c 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    user-select: none;
+    position: absolute; left: 0; width: 100%; top: 132px; text-align: center; font-size: 78px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 900; line-height: 1; letter-spacing: -0.02em;
+    background: linear-gradient(180deg, #E6CF98 0%, #B89B5E 48%, #7A5E2C 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent; user-select: none;
   }
-  body.mob .ghost-word { top: 258px; font-size: 62px; }
+  body.mob .ghost-word { top: 235px; font-size: 34px; letter-spacing: 0.06em; text-transform: uppercase; }
 
-  .tagline {
-    position: absolute;
-    left: 1371px;
-    top: 212px;
-    width: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 24px;
-  }
-  .tagline-line { width: 1px; height: 76px; background: rgba(255,255,255,.8); }
-  .tagline-text {
-    writing-mode: vertical-rl;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.34em;
-    color: rgba(255,255,255,.85);
-    white-space: nowrap;
-  }
-  body.mob .tagline { left: 366px; top: 300px; gap: 14px; }
-  body.mob .tagline-line { height: 46px; }
-  body.mob .tagline-text { font-size: 10px; letter-spacing: 0.28em; }
+  .tagline { position: absolute; left: 1371px; top: 220px; width: 12px; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+  .tagline-line { width: 1px; height: 70px; background: rgba(250,246,240,.75); }
+  .tagline-text { writing-mode: vertical-rl; font-size: 12px; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(250,246,240,.85); white-space: nowrap; }
+  body.mob .tagline { left: 366px; top: 300px; gap: 12px; }
+  body.mob .tagline-line { height: 42px; }
+  body.mob .tagline-text { font-size: 10px; }
 
   .scroll-btn {
-    position: absolute;
-    left: 57px;
-    top: 551px;
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.85);
-    background: transparent;
-    color: #fff;
-    display: grid;
-    place-items: center;
-    cursor: pointer;
-    transition: background 0.3s, color 0.3s;
+    position: absolute; left: 57px; top: 551px; width: 64px; height: 64px;
+    border-radius: 50%; border: 1px solid rgba(250,246,240,.8); background: transparent; color: #FAF6F0;
+    display: grid; place-items: center; cursor: pointer;
   }
-  .scroll-btn:hover { background: #fff; color: var(--dark); }
   .scroll-btn svg { width: 22px; height: 22px; }
   body.mob .scroll-btn { left: 20px; top: 560px; width: 46px; height: 46px; }
-  body.mob .scroll-btn svg { width: 17px; height: 17px; }
 
   .hero-pill {
-    position: absolute;
-    left: 622px;
-    top: 750px;
-    width: 196px;
-    height: 53px;
-    border-radius: 27px;
-    border: 1px solid rgba(255,255,255,.8);
-    background: transparent;
-    color: #fff;
-    font-family: inherit;
-    font-size: 19px;
-    cursor: pointer;
-    display: grid;
-    place-items: center;
-    text-decoration: none;
-    transition: background 0.3s, color 0.3s;
+    position: absolute; left: 622px; top: 750px; width: 196px; height: 52px;
+    border-radius: 26px; border: 1px solid rgba(230,207,152,.85); background: transparent; color: #FAF6F0;
+    font-size: 17px; display: grid; place-items: center; text-decoration: none;
+    transition: background 0.25s, color 0.25s;
   }
-  .hero-pill:hover { background: #fff; color: var(--dark); }
-  body.mob .hero-pill { left: 117px; top: 700px; width: 156px; height: 46px; font-size: 16px; }
+  .hero-pill:hover { background: #B89B5E; color: #1F1914; }
+  body.mob .hero-pill { left: 117px; top: 700px; width: 156px; height: 46px; font-size: 15px; }
 
-  /* Ring 1 (Top Layer) */
-  #ring1Wrap {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: 0 0;
-    will-change: transform, opacity;
-  }
-  #ring1Inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    will-change: transform, opacity, filter;
-  }
+  /* Ring 1 (Hero -> Box -> Finger) */
+  #ring1Wrap { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+  #ring1Inner { position: relative; width: 100%; height: 100%; }
   #ring1Glow {
-    position: absolute;
-    left: 49.5%;
-    top: 39%;
-    width: 78%;
-    height: 78%;
-    transform: translate(-50%, -50%);
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(212,175,95,.82) 0%, rgba(184,155,94,.42) 45%, rgba(138,109,59,.14) 72%, transparent 100%);
-    filter: blur(6px);
-    will-change: transform, opacity;
+    position: absolute; left: 49.5%; top: 39%; width: 78%; height: 78%;
+    transform: translate(-50%, -50%); border-radius: 50%;
+    background: radial-gradient(circle, rgba(212,175,95,.75) 0%, rgba(184,155,94,.38) 45%, rgba(138,109,59,.12) 72%, transparent 100%);
+    filter: blur(8px); will-change: opacity;
   }
   #ring1Refl {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    transform: translateY(30%) scaleY(-0.55);
-    opacity: 0.32;
-    filter: blur(1.5px);
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+    transform: translateY(30%) scaleY(-0.55); opacity: 0.3; filter: blur(1.5px);
     -webkit-mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
     mask-image: linear-gradient(0deg, #000 0%, transparent 34%);
   }
-  #ring1Img {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-  }
+  #ring1Img { position: relative; width: 100%; height: 100%; object-fit: contain; display: block; }
 
-  /* Section 2: Ring Box */
-  .cat-list {
-    position: absolute;
-    left: 57px;
-    top: 196px;
-    font-size: 17px;
-    color: var(--ink);
-    list-style: none;
-  }
-  .cat-list li {
-    height: 58px;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    will-change: transform, opacity;
-  }
+  /* Section 2: Velvet Box */
+  .cat-list { position: absolute; left: 57px; top: 205px; font-size: 17px; color: var(--ink); list-style: none; }
+  .cat-list li { height: 56px; display: flex; align-items: center; gap: 16px; will-change: transform, opacity; }
   .cat-list span.label { width: 210px; white-space: nowrap; }
-  .cat-list span.rule { width: 73px; height: 1px; background: rgba(7,13,28,.55); flex-shrink: 0; }
-  body.mob .cat-list { left: 22px; top: 404px; font-size: 12px; }
-  body.mob .cat-list li { height: 32px; gap: 0; }
+  .cat-list span.rule { width: 73px; height: 1px; background: rgba(36,28,20,.45); }
+  body.mob .cat-list { left: 22px; top: 410px; font-size: 12px; }
+  body.mob .cat-list li { height: 31px; }
   body.mob .cat-list span.rule { display: none; }
 
-  #boxBase, #boxLip {
-    position: absolute;
-    left: 108px;
-    top: 24px;
-    width: 888px;
-    height: 888px;
-    object-fit: contain;
-    user-select: none;
-  }
-  #boxLip {
-    clip-path: inset(57.6% 0 0 0);
-    will-change: transform, opacity;
-  }
-  body.mob #boxBase, body.mob #boxLip {
-    left: 121px;
-    top: 377px;
-    width: 340px;
-    height: 340px;
-  }
+  #boxBase, #boxLip { position: absolute; left: 108px; top: 24px; width: 888px; height: 888px; object-fit: contain; }
+  #boxLip { clip-path: inset(57.6% 0 0 0); will-change: transform, opacity; }
+  body.mob #boxBase, body.mob #boxLip { left: 121px; top: 377px; width: 340px; height: 340px; }
 
   .s2-headline {
-    position: absolute;
-    left: 858px;
-    top: 168px;
-    font-size: 110px;
-    font-weight: 900;
-    line-height: 0.86;
-    letter-spacing: -0.018em;
-    transform-origin: 0 0;
-    transform: scaleY(1.18);
-    white-space: nowrap;
+    position: absolute; left: 858px; top: 180px; font-size: 106px; font-weight: 900;
+    line-height: 0.86; letter-spacing: -0.018em; transform-origin: 0 0; transform: scaleY(1.16); white-space: nowrap;
   }
   .s2-headline .hl-line { display: block; color: var(--grey); }
-  body.mob .s2-headline { left: 22px; top: 74px; font-size: 58px; }
+  body.mob .s2-headline { left: 22px; top: 82px; font-size: 56px; }
 
-  /* Section 3: Cards */
-  .prod-card {
-    position: absolute;
-    background: var(--card-bg);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 24px;
-    overflow: hidden;
-    will-change: transform, opacity, width, height, left, top, border-radius;
-  }
-  #cardRoyal { left: 58px; top: 40px; width: 649px; height: 820px; }
-  #cardOval { left: 734px; top: 40px; width: 647px; height: 820px; cursor: pointer; }
-  body.mob #cardRoyal { left: 16px; top: 24px; width: 358px; height: 392px; }
-  body.mob #cardOval { left: 16px; top: 428px; width: 358px; height: 392px; }
-
-  .card-head {
-    position: absolute;
-    inset: 62px 0 auto 0;
-    text-align: center;
-    z-index: 2;
-    pointer-events: none;
-  }
-  .card-head h3 { font-size: 56px; font-weight: 700; letter-spacing: -0.01em; color: #fff; }
-  .card-head p {
-    margin-top: 20px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.5em;
-    color: rgba(255,255,255,.85);
-  }
-  body.mob .card-head { inset: 38px 0 auto 0; }
-  body.mob .card-head h3 { font-size: 36px; }
-  body.mob .card-head p { margin-top: 10px; font-size: 10px; letter-spacing: 0.36em; }
-
-  .card-photo {
-    position: absolute;
-    background-repeat: no-repeat;
-    background-size: 200% 200%;
-    -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
-    mask-image: radial-gradient(closest-side, #000 70%, transparent 100%);
-    will-change: transform, width, height, left, top, opacity;
-  }
-
-  /* Section 4: Hand */
-  #handGroup {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: center bottom;
-    will-change: transform;
-  }
-  #handBare, #handRing {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    user-select: none;
-  }
+  /* Section 3 (was 4): Hand */
+  #handGroup { position: absolute; left: 0; top: 0; transform-origin: center bottom; will-change: transform; }
+  #handBare, #handRing { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   #handRing { opacity: 0; will-change: opacity; }
 
-  .s4-copy {
-    position: absolute;
-    left: 820px;
-    top: 288px;
-    width: 430px;
-    color: var(--ink);
-  }
-  .s4-copy h2 {
-    font-size: 62px;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    line-height: 1.05;
-  }
-  .s4-copy p {
-    margin-top: 24px;
-    font-size: 17px;
-    line-height: 1.62;
-    color: var(--body);
-  }
+  .s4-copy { position: absolute; left: 820px; top: 288px; width: 430px; color: var(--ink); }
+  .s4-copy h2 { font-size: 62px; font-weight: 700; line-height: 1.05; }
+  .s4-copy p { margin-top: 22px; font-size: 17px; line-height: 1.62; color: var(--body); }
   .s4-btn {
-    margin-top: 32px;
-    display: inline-grid;
-    place-items: center;
-    width: 196px;
-    height: 50px;
-    border-radius: 25px;
-    background: var(--gold);
-    color: #fff;
-    font-size: 17px;
-    text-decoration: none;
+    margin-top: 28px; display: inline-grid; place-items: center; width: 215px; height: 50px;
+    border-radius: 25px; background: var(--gold); color: #FAF6F0; font-size: 16px; text-decoration: none;
     transition: filter 0.25s;
   }
   .s4-btn:hover { filter: brightness(1.08); }
-  .s4-rule {
-    position: absolute;
-    left: 820px;
-    top: 760px;
-    width: 438px;
-    height: 1px;
-    background: var(--ink);
-    transform-origin: left center;
-  }
-  body.mob .s4-copy { left: 22px; top: 58px; width: 346px; }
+  .s4-rule { position: absolute; left: 820px; top: 760px; width: 438px; height: 1px; background: var(--ink); transform-origin: left center; }
+  body.mob .s4-copy { left: 22px; top: 70px; width: 346px; }
   body.mob .s4-copy h2 { font-size: 40px; }
-  body.mob .s4-copy p { margin-top: 14px; font-size: 14px; line-height: 1.55; }
-  body.mob .s4-btn { margin-top: 18px; width: 158px; height: 42px; font-size: 15px; }
+  body.mob .s4-copy p { margin-top: 14px; font-size: 14px; }
+  body.mob .s4-btn { margin-top: 18px; width: 185px; height: 42px; font-size: 14px; }
   body.mob .s4-rule { left: 22px; top: 356px; width: 160px; }
-
-  #ring2Wrap {
-    position: absolute;
-    left: 0;
-    top: 0;
-    transform-origin: 0 0;
-    opacity: 0;
-    will-change: transform, opacity;
+  /* === Unique Luxury Categories Dock (Curved Floating Showcase) === */
+  .cat-nav-bar {
+    position: fixed !important;
+    left: 50% !important;
+    top: auto !important;
+    bottom: calc(22px * var(--s)) !important;
+    transform: translateX(-50%) !important;
+    z-index: 12 !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: calc(6px * var(--s)) !important;
+    padding: calc(7px * var(--s)) calc(12px * var(--s)) !important;
+    border-radius: 999px !important;
+    background: linear-gradient(135deg, rgba(31, 25, 20, 0.82), rgba(18, 14, 10, 0.92)) !important;
+    backdrop-filter: blur(14px) !important;
+    border: 1px solid rgba(230, 207, 152, 0.5) !important;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 244, 214, 0.25) !important;
   }
-  #ring2Wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
-
-  @media (prefers-reduced-motion: reduce) {
-    * { transition: none !important; }
+  nav.top-nav.nav-dark ~ .cat-nav-bar {
+    background: linear-gradient(135deg, rgba(250, 246, 240, 0.92), rgba(241, 233, 220, 0.95)) !important;
+    border-color: rgba(138, 109, 59, 0.45) !important;
+    box-shadow: 0 14px 32px rgba(36, 28, 20, 0.16) !important;
   }
-  /* === Section 3 Only: Golden Background (Rings untouched) === */
-  #sec2 {
-    background: radial-gradient(circle at 50% 35%, #e6cf98 0%, #b89b5e 48%, #7a5e2c 100%) !important;
+  .cat-nav-item {
+    position: relative !important;
+    padding: calc(7px * var(--s)) calc(16px * var(--s)) !important;
+    border-radius: 999px !important;
+    font-size: calc(11.5px * var(--s)) !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: calc(6px * var(--s)) !important;
   }
-  #cardRoyal, #cardOval {
-    background: linear-gradient(160deg, rgba(44, 34, 20, 0.72) 0%, rgba(20, 15, 9, 0.92) 100%) !important;
-    border: 1px solid rgba(245, 224, 173, 0.55) !important;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 0 40px rgba(230, 207, 152, 0.14) !important;
+  .cat-nav-item::before {
+    content: "◆";
+    font-size: calc(7px * var(--s));
+    color: #E6CF98;
+    opacity: 0.7;
+    transition: transform 0.25s ease, opacity 0.25s ease;
   }
-  #photoRoyal, #photoOval {
+  nav.top-nav.nav-dark ~ .cat-nav-bar .cat-nav-item::before {
+    color: #8A6D3B;
+  }
+  .cat-nav-item:hover {
+    background: rgba(184, 155, 94, 0.24) !important;
+    transform: translateY(-2px) !important;
+  }
+  .cat-nav-item:hover::before {
+    opacity: 1;
+    transform: rotate(45deg) scale(1.2);
+  }
+  /* Hover Preview Card opens ABOVE the bottom dock with gentle royal tilt */
+  .cat-preview {
+    top: auto !important;
+    bottom: calc(100% + 16px) !important;
+    left: 50% !important;
+    width: 175px !important;
+    padding: 8px !important;
+    border-radius: 18px !important;
+    background: #1F1914 !important;
+    border: 1px solid rgba(230, 207, 152, 0.7) !important;
+    transform: translateX(-50%) translateY(14px) scale(0.9) rotate(-3deg) !important;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55) !important;
+    transition: opacity 0.25s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .cat-nav-item:hover .cat-preview {
+    opacity: 1 !important;
+    transform: translateX(-50%) translateY(0) scale(1) rotate(0deg) !important;
+  }
+  /* === Remove Golden Shade/Glow Around Main Blue Ring === */
+  #ring1Glow {
+    display: none !important;
+    opacity: 0 !important;
+    background: none !important;
     filter: none !important;
   }
+  /* === Original Circle Logo + Extra Luxury Smoothness === */
+  .nav-brand-logo {
+    width: calc(38px * var(--s));
+    height: calc(38px * var(--s));
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1.5px solid rgba(230, 207, 152, 0.75);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+  }
+  .nav-logo:hover .nav-brand-logo {
+    transform: scale(1.08) rotate(4deg);
+    box-shadow: 0 0 20px rgba(230, 207, 152, 0.6);
+    border-color: #E6CF98;
+  }
+  nav.top-nav.nav-dark .nav-brand-logo {
+    border-color: rgba(138, 109, 59, 0.8);
+  }
+  .scroll-btn {
+    animation: softFloat 2.8s ease-in-out infinite;
+    transition: background 0.3s ease, border-color 0.3s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .scroll-btn:hover {
+    background: rgba(184, 155, 94, 0.25);
+    border-color: #E6CF98;
+    transform: translateY(3px);
+  }
+  @keyframes softFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  .nav-links a,
+  .hero-pill,
+  .s4-btn,
+  .icon-btn {
+    transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+  .nav-links a {
+    position: relative;
+  }
+  .nav-links a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+    width: 100%;
+    height: 1px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .nav-links a:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+  .hero-pill:hover,
+  .s4-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 26px rgba(184, 155, 94, 0.35);
+  }
+  body.mob .nav-brand-logo {
+    width: calc(28px * var(--s));
+    height: calc(28px * var(--s));
+  }
+
+
 
 </style>
 </head>
 <body>
 
-<div class="stage" id="stage">
-  <!-- Section 1: Hero -->
+<div class="stage">
+  <!-- Stage 0: Hero -->
   <section class="sec sec-dark" id="sec0">
     <div class="frame" id="frame0">
-      <div class="ghost-word" id="ghostWord">Manik Jewel</div>
-      <div class="tagline" id="heroTag">
-        <span class="tagline-line"></span>
-        <span class="tagline-text">Fine jewelry manufacturer</span>
-      </div>
-      <button class="scroll-btn" id="heroScrollBtn" aria-label="Scroll to next section">
+      <div class="ghost-word">Manik Jewel</div>
+      <div class="tagline"><span class="tagline-line"></span><span class="tagline-text">Fine jewelry manufacturer</span></div>
+      <button class="scroll-btn" id="heroScrollBtn" aria-label="Scroll down">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
       </button>
-      <a href="https://instagram.com/manikjewelcreation" target="_blank" rel="noopener noreferrer" class="hero-pill" id="heroCta">Explore Collection</a>
-      <div id="heroMeta" style="position:absolute;left:57px;top:760px;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);line-height:1.6;">
-        Manik Jewel Creation · Indore<br/>Direct Workshop · Pan-India Dispatch
-      </div>
+      <a href="https://instagram.com/manikjewelcreation" target="_blank" rel="noopener noreferrer" class="hero-pill">Explore Collection</a>
     </div>
   </section>
 
-  <!-- Section 2: Ring Box -->
+  <!-- Stage 1: Velvet Ring Box -->
   <section class="sec sec-light" id="sec1">
     <div class="frame" id="frame1">
       <ul class="cat-list" id="catList">
@@ -515,50 +383,27 @@
         <li><span class="label">Hallmark Finishing.</span><span class="rule"></span></li>
         <li><span class="label">Pan-India Dispatch.</span><span class="rule"></span></li>
       </ul>
-      <img id="boxBase" alt="Navy velvet ring box" decoding="async" />
+      <img id="boxBase" alt="Velvet ring box" decoding="async" />
       <div class="s2-headline" id="s2Headline">
-        <span class="hl-line" data-fill="#1c1610">CRAFT</span>
-        <span class="hl-line" data-fill="#1c1610">ED BY</span>
-        <span class="hl-line" data-fill="#8a6d3b">MANIK</span>
-        <span class="hl-line"><span class="hl-part" data-fill="#8a6d3b">JEW</span><span class="hl-part" data-fill="#1c1610">ELS</span></span>
-        <span class="hl-line" data-fill="#1c1610">FOR U.</span>
+        <span class="hl-line" data-fill="#241C14">CRAFT</span>
+        <span class="hl-line" data-fill="#241C14">ED BY</span>
+        <span class="hl-line" data-fill="#8A6D3B">MANIK</span>
+        <span class="hl-line"><span class="hl-part" data-fill="#8A6D3B">JEW</span><span class="hl-part" data-fill="#241C14">ELS</span></span>
+        <span class="hl-line" data-fill="#241C14">FOR U.</span>
       </div>
     </div>
   </section>
 
-  <!-- Section 3: Product Cards -->
-  <section class="sec sec-dark" id="sec2">
+  <!-- Stage 2: Hand (Direct from Box -> Finger) -->
+  <section class="sec sec-light" id="sec2">
     <div class="frame" id="frame2">
-      <div class="prod-card" id="cardRoyal">
-        <div class="card-head">
-          <h3>Royal</h3>
-          <p>Halo Setting · Hand-Set Pavé · 18K/22K Finish</p>
-        </div>
-        <div class="card-photo" id="photoRoyal"></div>
-      </div>
-      <div class="prod-card" id="cardOval" role="button" tabindex="0" aria-label="Open the Oval Cut ring">
-        <div class="card-head" id="ovalHead">
-          <h3>Oval Cut</h3>
-          <p>Oval Cut · Custom Sizing · Wholesale Ready</p>
-        </div>
-        <div class="card-photo" id="photoOval"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Hand -->
-  <section class="sec sec-light" id="sec3">
-    <div class="frame" id="frame3">
       <div id="handGroup">
         <img id="handBare" alt="Hand without ring" decoding="async" />
-        <img id="handRing" alt="Hand wearing sapphire ring" decoding="async" />
+        <img id="handRing" alt="Hand wearing ring" decoding="async" />
       </div>
       <div class="s4-copy">
         <h2 id="s4Title">Manik Jewel</h2>
-        <p id="s4Body">Manufacturer of exclusive fine jewelry based in Indore. From hand-set oval solitaires and bespoke bridal sets to men&apos;s statement bands and showroom bulk orders — every piece passes strict workshop QC with transparent direct-manufacturer rates and secure pan-India dispatch.</p>
-        <div id="s4Highlights" style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#8a6d3b;font-weight:700;">
-          <span>Hallmark-Grade QC</span> · <span>Direct Workshop Rates</span> · <span>Pan-India Shipping</span>
-        </div>
+        <p id="s4Body">Manufacturer of exclusive fine jewelry based in Indore. Hand-set solitaires, bespoke bridal sets, and direct wholesale collections with hallmark-grade finishing and pan-India dispatch.</p>
         <a href="https://instagram.com/manikjewelcreation" target="_blank" rel="noopener noreferrer" class="s4-btn" id="s4Btn">DM for Wholesale Rates</a>
       </div>
       <div class="s4-rule" id="s4Rule"></div>
@@ -566,7 +411,7 @@
   </section>
 </div>
 
-<!-- Travelling elements above stage -->
+<!-- Travelling Ring & Box Lip -->
 <div class="top-layer">
   <div class="frame" id="topFrame">
     <div id="ring1Wrap">
@@ -577,27 +422,24 @@
       </div>
     </div>
     <img id="boxLip" alt="" aria-hidden="true" decoding="async" />
-    <div id="ring2Wrap">
-      <img id="ring2Img" alt="Sapphire oval ring" decoding="async" />
-    </div>
   </div>
 </div>
 
 <!-- Fixed Navigation -->
 <nav class="top-nav" id="topNav">
-  <a href="#" class="nav-logo" onclick="event.preventDefault(); goTo(0);">
-    <svg viewBox="0 0 24 24"><path d="M12 1l3 5-3 5-3-5zM12 13l3 5-3 5-3-5zM1 12l5-3 5 3-5 3zM13 12l5-3 5 3-5 3z"/></svg>
+  <a href="#" class="nav-logo" onclick="event.preventDefault(); scrollToPos(0);">
+    <img src="/manik-logo.jpeg" alt="Manik Jewel Creation" class="nav-brand-logo" />
     Manik Jewel
   </a>
   <ul class="nav-links">
-    <li><a href="#" class="active" onclick="event.preventDefault(); goTo(0);">Home</a></li>
-    <li><a href="#" onclick="event.preventDefault(); goTo(1);">Box</a></li>
-    <li><a href="#" onclick="event.preventDefault(); goTo(2);">Lookbook</a></li>
-    <li><a href="#" onclick="event.preventDefault(); goTo(3);">Oval Cut</a></li>
+    <li><a href="#" onclick="event.preventDefault(); scrollToPos(0);">Home</a></li>
+    <li><a href="#" onclick="event.preventDefault(); scrollToPos(1);">Box</a></li>
+    <li><a href="#" onclick="event.preventDefault(); scrollToPos(2);">On Hand</a></li>
+    <li><a href="#" onclick="event.preventDefault(); window.parent.postMessage({ type: 'sapphire-exit-down' }, '*');">Gallery</a></li>
     <li><a href="https://instagram.com/manikjewelcreation" target="_blank" rel="noopener noreferrer">Contact</a></li>
   </ul>
   <div class="nav-icons">
-    <button class="icon-btn" aria-label="Lookbook" onclick="goTo(2)">
+    <button class="icon-btn" aria-label="Gallery" onclick="window.parent.postMessage({ type: 'sapphire-exit-down' }, '*')">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
     </button>
     <a class="icon-btn" aria-label="Instagram" href="https://instagram.com/manikjewelcreation" target="_blank" rel="noopener noreferrer">
@@ -606,37 +448,50 @@
   </div>
 </nav>
 
+<!-- Tanishq-Style Categories Bar (Real Photos + Direct Gallery/Reels Scroll) -->
+<div class="cat-nav-bar" id="catNavBar">
+  <div class="cat-nav-item" onclick="window.parent.postMessage({ type: 'sapphire-exit-down', target: 'collections' }, '*')">Rings
+    <div class="cat-preview"><img data-cat-idx="0" src="" alt="Rings" /><span>Rings Collection</span></div>
+  </div>
+  <div class="cat-nav-item" onclick="window.parent.postMessage({ type: 'sapphire-exit-down', target: 'collections' }, '*')">Bridal Sets
+    <div class="cat-preview"><img data-cat-idx="1" src="" alt="Bridal Sets" /><span>Bridal Heritage</span></div>
+  </div>
+  <div class="cat-nav-item" onclick="window.parent.postMessage({ type: 'sapphire-exit-down', target: 'collections' }, '*')">Earrings
+    <div class="cat-preview"><img data-cat-idx="2" src="" alt="Earrings" /><span>Drop Earrings</span></div>
+  </div>
+  <div class="cat-nav-item" onclick="window.parent.postMessage({ type: 'sapphire-exit-down', target: 'collections' }, '*')">Men's Bands
+    <div class="cat-preview"><img data-cat-idx="3" src="" alt="Men's Bands" /><span>Statement Bands</span></div>
+  </div>
+  <div class="cat-nav-item" onclick="window.parent.postMessage({ type: 'sapphire-exit-down', target: 'reels' }, '*')">Reels
+    <div class="cat-preview"><img data-cat-idx="4" src="" alt="Studio Reels" /><span>Watch Studio Reels</span></div>
+  </div>
+</div>
+<script>
+  fetch('/gallery-manifest.json').then(r => r.json()).then(d => {
+    const list = d.photos || [];
+    if (!list.length) return;
+    const step = Math.max(1, Math.floor(list.length / 5));
+    document.querySelectorAll('.cat-preview img[data-cat-idx]').forEach(img => {
+      const idx = parseInt(img.getAttribute('data-cat-idx') || '0', 10);
+      img.src = list[(idx * step) % list.length];
+    });
+  }).catch(() => {});
+</script>
+
 <script>
 (() => {
   const px = (raw, w) => `https://images.higgs.ai/?default=1&output=webp&url=${encodeURIComponent(raw)}&w=${w}&q=85`;
-  const ASSETS = {
-    ring: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071306_db0908c5-9821-4167-acdf-c83d10a63c3b.png", 1600),
-    box: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071309_48ab428b-3416-4c44-b14b-0cf58fcfcc3c.png", 1200),
-    oval: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071344_adcfb36a-362a-4055-8277-1497721376cd.png", 1600),
-    hand: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071347_bbfb938c-c447-4a02-9eb5-1a5c3faf6864.png", 1360),
-    handBare: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_072005_b65b9504-1e43-4aca-8734-403785619939.png", 1360),
-    cards: px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071159_67ccb5a0-ad81-4e9b-a597-00b76afd2120.png", 2048),
-  };
-
-  // Bind image sources
-  document.getElementById("ring1Img").src = ASSETS.ring;
-  document.getElementById("ring1Refl").src = ASSETS.ring;
-  document.getElementById("boxBase").src = ASSETS.box;
-  document.getElementById("boxLip").src = ASSETS.box;
-  document.getElementById("ring2Img").src = ASSETS.oval;
-  document.getElementById("handBare").src = ASSETS.handBare;
-  document.getElementById("handRing").src = ASSETS.hand;
-  document.getElementById("photoRoyal").style.backgroundImage = `url("${ASSETS.cards}")`;
-  document.getElementById("photoRoyal").style.backgroundPosition = "0% 0%";
-  document.getElementById("photoOval").style.backgroundImage = `url("${ASSETS.cards}")`;
-  document.getElementById("photoOval").style.backgroundPosition = "100% 0%";
+  document.getElementById("ring1Img").src = px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071306_db0908c5-9821-4167-acdf-c83d10a63c3b.png", 1600);
+  document.getElementById("ring1Refl").src = document.getElementById("ring1Img").src;
+  document.getElementById("boxBase").src = px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071309_48ab428b-3416-4c44-b14b-0cf58fcfcc3c.png", 1200);
+  document.getElementById("boxLip").src = document.getElementById("boxBase").src;
+  document.getElementById("handBare").src = px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_072005_b65b9504-1e43-4aca-8734-403785619939.png", 1360);
+  document.getElementById("handRing").src = px("https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261203_071347_bbfb938c-c447-4a02-9eb5-1a5c3faf6864.png", 1360);
 
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
   const sub = (u, a, b) => clamp((u - a) / (b - a));
   const lerp = (a, b, t) => a + (b - a) * t;
   const cubic = (t) => 1 - Math.pow(1 - t, 3);
-  const quad = (t) => 1 - Math.pow(1 - t, 2);
-  const expo = (t) => (t === 1 ? 1 : 1 - Math.pow(2, -10 * t));
   const inout = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   const mixHex = (a, b, t) => {
     const p = (h) => [parseInt(h.slice(1,3),16), parseInt(h.slice(3,5),16), parseInt(h.slice(5,7),16)];
@@ -644,12 +499,12 @@
     return `rgb(${Math.round(lerp(A[0],B[0],t))},${Math.round(lerp(A[1],B[1],t))},${Math.round(lerp(A[2],B[2],t))})`;
   };
 
-  let vw = window.innerWidth, vh = window.innerHeight, mob = false, W = 1440, H = 900, s = 1, ox = 0, oy = 0;
-  let pos = 0, target = 0, animId = null, ready = false, reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const SEG_DUR = [1900, 750, 500, 3450];
+  let vw = 0, vh = 0, mob = false, W = 1440, H = 900, s = 1, ox = 0, oy = 0;
+  // Continuous scroll-scrubbed position (0 = Hero, 1 = Box, 2 = Hand)
+  let pos = 0, targetPos = 0;
 
-  const secs = [0,1,2,3].map(i => document.getElementById("sec" + i));
-  const frames = ["frame0","frame1","frame2","frame3","topFrame"].map(id => document.getElementById(id));
+  const secs = [0,1,2].map(i => document.getElementById("sec" + i));
+  const frames = ["frame0","frame1","frame2","topFrame"].map(id => document.getElementById(id));
   const topNav = document.getElementById("topNav");
   const ring1Wrap = document.getElementById("ring1Wrap");
   const ring1Glow = document.getElementById("ring1Glow");
@@ -657,12 +512,6 @@
   const boxLip = document.getElementById("boxLip");
   const catItems = Array.from(document.querySelectorAll("#catList li"));
   const hlLines = Array.from(document.querySelectorAll("#s2Headline .hl-line"));
-  const cardRoyal = document.getElementById("cardRoyal");
-  const cardOval = document.getElementById("cardOval");
-  const ovalHead = document.getElementById("ovalHead");
-  const photoRoyal = document.getElementById("photoRoyal");
-  const photoOval = document.getElementById("photoOval");
-  const ring2Wrap = document.getElementById("ring2Wrap");
   const handGroup = document.getElementById("handGroup");
   const handRing = document.getElementById("handRing");
   const s4Title = document.getElementById("s4Title");
@@ -671,7 +520,8 @@
   const s4Rule = document.getElementById("s4Rule");
 
   function layout() {
-    vw = document.documentElement.clientWidth || window.innerWidth; vh = document.documentElement.clientHeight || window.innerHeight;
+    vw = document.documentElement.clientWidth || window.innerWidth;
+    vh = document.documentElement.clientHeight || window.innerHeight;
     mob = vw < 820 || vw < vh * 0.9;
     document.body.classList.toggle("mob", mob);
     W = mob ? 390 : 1440;
@@ -683,322 +533,179 @@
     frames.forEach(f => {
       f.style.width = W + "px";
       f.style.height = H + "px";
-      f.style.left = "0px"; f.style.top = "0px"; f.style.transform = `translate3d(${Math.round(ox)}px, ${Math.round(oy)}px, 0) scale(${s})`;
+      f.style.transform = `translate3d(${Math.round(ox)}px, ${Math.round(oy)}px, 0) scale(${s})`;
     });
-    // Place Royal photo
-    const rW = mob ? 358 : 649, rH = mob ? 392 : 820;
-    photoRoyal.style.width = rW + "px";
-    photoRoyal.style.height = rW + "px";
-    photoRoyal.style.left = (rW / 2 - (516 / 1024) * rW) + "px";
-    photoRoyal.style.top = (rH * 0.62 - (644 / 1024) * rW) + "px";
-
     render(pos);
   }
 
   function render(p) {
-    const uA = clamp(p), uB = clamp(p - 1), uC = clamp(p - 2), uD = clamp(p - 3);
-    const a = cubic(sub(uA, 0, 0.63));
-    const b = cubic(uB);
-    const c = expo(uC);
-    const d = quad(sub(uD, 0, 0.52));
+    const uA = clamp(p, 0, 1);        // 0 -> 1: Hero to Velvet Box
+    const uB = clamp(p - 1, 0, 1);    // 1 -> 2: Velvet Box directly to Hand
 
-    const Y = [
-      -vh * a,
-      vh * (1 - a) - vh * b,
-      vh * (1 - b) - vh * d,
-      vh * (1 - d)
-    ];
+    const Y0 = -vh * uA;
+    const Y1 = vh * (1 - uA) - vh * uB;
+    const Y2 = vh * (1 - uB);
+    const Y = [Y0, Y1, Y2];
 
     secs.forEach((sec, i) => {
       sec.style.transform = `translate3d(0, ${Y[i]}px, 0)`;
       sec.style.visibility = Math.abs(Y[i]) >= vh - 0.5 ? "hidden" : "visible";
     });
 
-    // Nav opacity
-    const isLightStage = (p >= 0.55 && p < 1.55) || p >= 3.35;
-    topNav.classList.toggle("nav-dark", isLightStage);
-    topNav.style.opacity = 1;
-    topNav.style.pointerEvents = "auto";
+    // Auto-switch navbar color to gold/brown on light sections
+    topNav.classList.toggle("nav-dark", p >= 0.45);
 
-    // Ring 1 (Hero -> Box)
-    if (p < 2) {
-      ring1Wrap.style.display = "block";
-      boxLip.style.display = "block";
-      const r = cubic(sub(uA, 0.03, 0.66));
-      const boxX = mob ? 121 : 108, boxY = mob ? 377 : 24, boxW = mob ? 340 : 888;
-      const startStX = mob ? 192 : 718, startStY = mob ? 420 : 470, startW = mob ? 347 : 809;
-      const endStX = boxX + (1020 / 2048) * boxW;
-      const endStY = boxY + (1059 / 2048) * boxW + Y[1] / s;
-      const endW = ((721 / 2048) * boxW) / (1772 / 2048);
+    // Coordinates for Hero -> Box -> Finger
+    const boxX = mob ? 121 : 108, boxY = mob ? 377 : 24, boxW = mob ? 340 : 888;
+    const heroStX = mob ? 192 : 718, heroStY = mob ? 420 : 470, heroW = mob ? 347 : 809;
+    const boxStX = boxX + (1020 / 2048) * boxW;
+    const boxStY = boxY + (1059 / 2048) * boxW;
+    const boxRingW = ((721 / 2048) * boxW) / (1772 / 2048);
 
-      const curW = lerp(startW, endW, r);
-      const curStX = lerp(startStX, endStX, r);
-      const curStY = lerp(startStY, endStY, r);
-      const rx = curStX - (1013 / 2048) * curW;
-      const ry = curStY - (800 / 2048) * curW;
-
-      ring1Wrap.style.width = curW + "px";
-      ring1Wrap.style.height = curW + "px";
-      ring1Wrap.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
-      ring1Glow.style.opacity = lerp(1, 0.45, r);
-      ring1Refl.style.opacity = lerp(0.32, 0, clamp(r * 3));
-
-      boxLip.style.transform = `translate3d(0, ${Y[1] / s}px, 0)`;
-      boxLip.style.opacity = sub(r, 0.8, 0.97);
-    } else {
-      ring1Wrap.style.display = "none";
-      boxLip.style.display = "none";
-    }
-
-    // Section 2 Headline & List
-    hlLines.forEach((line, i) => {
-      line.style.opacity = sub(uA, 0.58, 0.63);
-      const t = sub(uA, 0.6 + 0.06 * i, 0.76 + 0.06 * i);
-      const parts = line.querySelectorAll(".hl-part");
-      if (parts.length) {
-        parts.forEach(pt => { pt.style.color = mixHex("#cfc5b4", pt.dataset.fill, t); });
-      } else if (line.dataset.fill) {
-        line.style.color = mixHex("#cfc5b4", line.dataset.fill, t);
-      }
-    });
-    catItems.forEach((li, i) => {
-      const t = cubic(sub(uA, 0.66 + 0.02 * i, 0.84 + 0.02 * i));
-      li.style.opacity = t;
-      li.style.transform = `translate3d(0, ${(1 - t) * 14}px, 0)`;
-    });
-
-    // Section 3 Cards (C: expand Oval card)
-    const oBaseX = mob ? 16 : 734, oBaseY = mob ? 428 : 40, oBaseW = mob ? 358 : 647, oBaseH = mob ? 392 : 820;
-    const rBaseW = mob ? 358 : 649, rBaseX = mob ? 16 : 58;
-    cardRoyal.style.transform = `translate3d(${-(rBaseX + rBaseW + 40) * c}px, 0, 0)`;
-    cardRoyal.style.opacity = 1 - c;
-
-    const fullL = -ox / s, fullT = -oy / s, fullW = vw / s, fullH = vh / s;
-    const curCL = lerp(oBaseX, fullL, c), curCT = lerp(oBaseY, fullT, c);
-    const curCW = lerp(oBaseW, fullW, c), curCH = lerp(oBaseH, fullH, c);
-    cardOval.style.left = curCL + "px";
-    cardOval.style.top = curCT + "px";
-    cardOval.style.width = curCW + "px";
-    cardOval.style.height = curCH + "px";
-    cardOval.style.borderRadius = lerp(24, 0, c) + "px";
-    cardOval.style.borderColor = `rgba(255,255,255,${0.2 * (1 - c)})`;
-    ovalHead.style.opacity = 1 - clamp(1.6 * c);
-
-    const endPhotoW = mob ? 430 : 1000;
-    const phW = lerp(oBaseW, endPhotoW, c);
-    const stTargetX = lerp(oBaseW / 2, (mob ? 195 : 720) - curCL, c);
-    const stTargetY = lerp(oBaseH * 0.62, (mob ? 440 : 470) - curCT, c);
-    photoOval.style.width = phW + "px";
-    photoOval.style.height = phW + "px";
-    photoOval.style.left = (stTargetX - (490 / 1024) * phW) + "px";
-    photoOval.style.top = (stTargetY - (618 / 1024) * phW) + "px";
-    photoOval.style.opacity = 1 - sub(uD, 0, 0.03);
-
-    // Section 4: Hand + Ring 2
+    // Hand geometry
     const handH = mob ? 560 : 1010;
     const handW = (1360 * handH) / 2048;
-    const handFinalX = mob ? -10 : -20;
-    const handFinalY = mob ? 360 : -40;
-    const rise = cubic(sub(uD, 0.06, 0.5));
-    const settle = inout(sub(uD, 0.64, 0.86));
-    const hScale = lerp(0.8, 1, settle);
-    const hCenterX = W / 2 - handW / 2;
-    const hX = lerp(hCenterX, handFinalX, settle);
-    const hY = lerp(handFinalY + (mob ? 260 : 360), handFinalY, rise);
+    const handFinalX = mob ? -10 : -20, handFinalY = mob ? 360 : -40;
+    const rise = cubic(sub(uB, 0.05, 0.58));
+    const settle = inout(sub(uB, 0.65, 0.92));
+    const hScale = lerp(0.82, 1, settle);
+    const hX = lerp(W / 2 - handW / 2, handFinalX, settle);
+    const hY = lerp(handFinalY + (mob ? 280 : 380), handFinalY, rise);
 
     handGroup.style.width = handW + "px";
     handGroup.style.height = handH + "px";
     handGroup.style.transform = `translate3d(${hX}px, ${hY}px, 0) scale(${hScale})`;
 
-    const land = sub(uD, 0.5, 0.56);
+    const handScaleRatio = handH / 2048;
+    const fingerLocalX = (856 * handScaleRatio - handW / 2) * hScale + handW / 2;
+    const fingerLocalY = (782 * handScaleRatio - handH) * hScale + handH;
+    const handStX = hX + fingerLocalX;
+    const handStY = hY + fingerLocalY + Y2 / s;
+    const handRingW = (80 * handScaleRatio * hScale) / (700 / 2048);
+
+    const land = sub(uB, 0.58, 0.68);
     handRing.style.opacity = land;
 
-    if (uD > 0 && uD < 0.6) {
-      ring2Wrap.style.display = "block";
-      const t = cubic(sub(uD, 0, 0.52));
-      const startW2 = (mob ? 430 : 1000) * (676 / 1024) / (1732 / 2048);
-      const startStX2 = mob ? 195 : 720;
-      const startStY2 = (mob ? 440 : 470) + Y[2] / s;
-
-      // Exact finger position considering hand scale around bottom-center
-      const handScaleRatio = handH / 2048;
-      const fingerLocalX = (856 * handScaleRatio - handW / 2) * hScale + handW / 2;
-      const fingerLocalY = (782 * handScaleRatio - handH) * hScale + handH;
-      const endStX2 = hX + fingerLocalX;
-      const endStY2 = hY + fingerLocalY + Y[3] / s;
-      const endW2 = (80 * handScaleRatio * hScale) / (700 / 2048);
-
-      const curW2 = lerp(startW2, endW2, t);
-      const curStX2 = lerp(startStX2, endStX2, t);
-      const curStY2 = lerp(startStY2, endStY2, t);
-      ring2Wrap.style.width = curW2 + "px";
-      ring2Wrap.style.height = curW2 + "px";
-      ring2Wrap.style.transform = `translate3d(${curStX2 - (1016 / 2048) * curW2}px, ${curStY2 - (997 / 2048) * curW2}px, 0)`;
-      ring2Wrap.style.opacity = Math.min(sub(uD, 0, 0.025), 1 - land);
+    // Travelling ring interpolation
+    let curW, curStX, curStY, ringOp = 1;
+    if (p <= 1) {
+      curW = lerp(heroW, boxRingW, uA);
+      curStX = lerp(heroStX, boxStX, uA);
+      curStY = lerp(heroStY, boxStY + Y1 / s, uA);
+      ring1Glow.style.opacity = 0;
+      ring1Refl.style.opacity = lerp(0.3, 0, clamp(uA * 2.5));
+      boxLip.style.opacity = sub(uA, 0.72, 0.95);
     } else {
-      ring2Wrap.style.display = "none";
+      const flight = clamp(uB / 0.65, 0, 1);
+      curW = lerp(boxRingW, handRingW, flight);
+      curStX = lerp(boxStX, handStX, flight);
+      curStY = lerp(boxStY + Y1 / s, handStY, flight);
+      ring1Glow.style.opacity = 0;
+      ring1Refl.style.opacity = 0;
+      boxLip.style.opacity = 1 - sub(uB, 0, 0.12);
+      ringOp = 1 - land;
     }
 
-    // Section 4 copy stagger
+    boxLip.style.transform = `translate3d(0, ${Y1 / s}px, 0)`;
+    boxLip.style.display = p < 1.25 ? "block" : "none";
+
+    ring1Wrap.style.width = curW + "px";
+    ring1Wrap.style.height = curW + "px";
+    ring1Wrap.style.opacity = ringOp;
+    ring1Wrap.style.transform = `translate3d(${curStX - (1013 / 2048) * curW}px, ${curStY - (800 / 2048) * curW}px, 0)`;
+
+    // Section 2 Headline & List reveal
+    hlLines.forEach((line, i) => {
+      line.style.opacity = sub(uA, 0.45, 0.6);
+      const t = sub(uA, 0.5 + 0.06 * i, 0.72 + 0.06 * i);
+      const parts = line.querySelectorAll(".hl-part");
+      if (parts.length) {
+        parts.forEach(pt => { pt.style.color = mixHex("#CFC5B4", pt.dataset.fill, t); });
+      } else if (line.dataset.fill) {
+        line.style.color = mixHex("#CFC5B4", line.dataset.fill, t);
+      }
+    });
+    catItems.forEach((li, i) => {
+      const t = cubic(sub(uA, 0.55 + 0.025 * i, 0.8 + 0.025 * i));
+      li.style.opacity = t;
+      li.style.transform = `translate3d(0, ${(1 - t) * 14}px, 0)`;
+    });
+
+    // Section 3 (Hand) copy reveal
     const stagger = (el, a0, b0) => {
-      const t = cubic(sub(uD, a0, b0));
+      const t = cubic(sub(uB, a0, b0));
       el.style.opacity = t;
-      el.style.transform = `translate3d(0, ${(1 - t) * 24}px, 0)`;
+      el.style.transform = `translate3d(0, ${(1 - t) * 20}px, 0)`;
     };
-    stagger(s4Title, 0.80, 0.92);
-    stagger(s4Body, 0.83, 0.95);
-    stagger(s4Btn, 0.86, 0.98);
-    const rt = cubic(sub(uD, 0.88, 1.0));
+    stagger(s4Title, 0.72, 0.88);
+    stagger(s4Body, 0.76, 0.92);
+    stagger(s4Btn, 0.80, 0.96);
+    const rt = cubic(sub(uB, 0.84, 1.0));
     s4Rule.style.opacity = rt;
     s4Rule.style.transform = `scaleX(${rt})`;
   }
 
-  let queuedDir = 0, lastStepTime = 0, isAnimating = false;
-
-  function animateTo(next) {
-    next = clamp(next, 0, 4);
-    if (next === target && !isAnimating) return;
-    target = next;
-    if (reduced) {
-      pos = target;
-      render(pos);
-      isAnimating = false;
-      return;
-    }
-    if (animId) cancelAnimationFrame(animId);
-    const from = pos;
-    const segIdx = Math.min(3, Math.max(0, from < target ? Math.floor(from) : Math.ceil(from) - 1));
-    const dur = SEG_DUR[segIdx] * Math.abs(target - from);
-    const start = performance.now();
-    isAnimating = true;
-    lastStepTime = start;
-
-    function tick(now) {
-      const t = clamp((now - start) / Math.max(1, dur));
-      pos = lerp(from, target, t);
-      render(pos);
-      if (t < 1) {
-        animId = requestAnimationFrame(tick);
-      } else {
-        pos = target;
-        render(pos);
-        isAnimating = false;
-        animId = null;
-        if (queuedDir !== 0) {
-          const dir = queuedDir;
-          queuedDir = 0;
-          const wait = Math.max(0, 1100 - (performance.now() - lastStepTime));
-          setTimeout(() => step(dir), wait);
-        }
-      }
-    }
-    animId = requestAnimationFrame(tick);
+  // Smooth RAF lerp loop so scroll feels silky like butter
+  function tick() {
+    pos += (targetPos - pos) * 0.10;
+    if (Math.abs(targetPos - pos) < 0.0005) pos = targetPos;
+    render(pos);
+    requestAnimationFrame(tick);
   }
+  requestAnimationFrame(tick);
 
-  function step(dir) {
-    if (!ready) return;
-    const now = performance.now();
-    if (isAnimating || now - lastStepTime < 1100) {
-      queuedDir = dir;
-      return;
-    }
-    const next = clamp(Math.round(target) + dir, 0, 4);
-    if (next !== target) animateTo(next);
-  }
+  window.scrollToPos = (val) => { targetPos = clamp(val, 0, 2); };
 
-  window.goTo = (n) => {
-    if (!ready) return;
-    animateTo(n);
-  };
-
-  // Wheel gesture control
-  let wheelArmed = true, wheelTimer = null, prevDelta = 0;
+  // Continuous Wheel Scrubbing
   window.addEventListener("wheel", (e) => {
-    if (pos >= 3.98 && !isAnimating && e.deltaY > 4) {
+    if (targetPos >= 1.95 && e.deltaY > 0) {
       window.parent.postMessage({ type: "sapphire-exit-down", deltaY: e.deltaY }, "*");
       return;
     }
     e.preventDefault();
-    const d = Math.abs(e.deltaY);
-    clearTimeout(wheelTimer);
-    wheelTimer = setTimeout(() => { wheelArmed = true; prevDelta = 0; }, 300);
-
-    const spike = d >= 20 && d > prevDelta * 1.8 && performance.now() - lastStepTime >= 600;
-    if ((wheelArmed || spike) && d > 4) {
-      wheelArmed = false;
-      step(e.deltaY > 0 ? 1 : -1);
-    }
-    prevDelta = d;
+    targetPos = clamp(targetPos + e.deltaY * 0.00085, 0, 2);
   }, { passive: false });
 
-  // Touch swipe control
-  let touchStartY = 0;
+  // Continuous Touch Scrubbing (Mobile)
+  let lastTouchY = 0;
   window.addEventListener("touchstart", (e) => {
-    touchStartY = e.touches[0].clientY;
+    lastTouchY = e.touches[0].clientY;
   }, { passive: true });
-  window.addEventListener("touchmove", (e) => { e.preventDefault(); }, { passive: false });
-  window.addEventListener("touchend", (e) => {
-    const dy = touchStartY - e.changedTouches[0].clientY;
-    if (Math.abs(dy) > 40) {
-      if (pos >= 3.98 && !isAnimating && dy > 0) {
-        window.parent.postMessage({ type: "sapphire-exit-down", deltaY: dy }, "*");
-      } else {
-        step(dy > 0 ? 1 : -1);
-      }
+  window.addEventListener("touchmove", (e) => {
+    const y = e.touches[0].clientY;
+    const dy = lastTouchY - y;
+    lastTouchY = y;
+    if (targetPos >= 1.95 && dy > 0) {
+      window.parent.postMessage({ type: "sapphire-exit-down", deltaY: dy }, "*");
+      return;
     }
-  }, { passive: true });
+    e.preventDefault();
+    targetPos = clamp(targetPos + dy * 0.0022, 0, 2);
+  }, { passive: false });
 
-  // Keyboard
-  window.addEventListener("keydown", (e) => {
-    if (["ArrowDown","PageDown"," "].includes(e.key)) { e.preventDefault(); step(1); }
-    if (["ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); step(-1); }
-  });
-
-  document.getElementById("heroScrollBtn").addEventListener("click", () => goTo(1));
-  cardOval.addEventListener("click", () => { if (Math.round(pos) === 2) goTo(3); });
-  cardOval.addEventListener("keydown", (e) => {
-    if ((e.key === "Enter" || e.key === " ") && Math.round(pos) === 2) { e.preventDefault(); goTo(3); }
-  });
-
+  document.getElementById("heroScrollBtn").addEventListener("click", () => scrollToPos(1));
   window.addEventListener("resize", layout);
   layout();
-
-  // Intro animation
-  async function runIntro() {
-    if (reduced) { ready = true; return; }
-    const inner = document.getElementById("ring1Inner");
-    const nav = document.getElementById("topNav");
-    const tag = document.getElementById("heroTag");
-    const btn = document.getElementById("heroScrollBtn");
-    const cta = document.getElementById("heroCta");
-    const gw = document.getElementById("ghostWord");
-    const glow = document.getElementById("ring1Glow");
-
-    try { await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); } catch {}
-
-    nav.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 60, fill: "forwards", easing: "ease-out" });
-    tag.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 100, fill: "forwards", easing: "ease-out" });
-    btn.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 140, fill: "forwards", easing: "ease-out" });
-    cta.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 180, fill: "forwards", easing: "ease-out" });
-    inner.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 170, delay: 450, fill: "forwards", easing: "linear" });
-    inner.animate(
-      [{ transform: "translateY(8.5%)", filter: "brightness(.6)" }, { transform: "translateY(0)", filter: "brightness(1)" }],
-      { duration: 620, delay: 600, fill: "forwards", easing: "cubic-bezier(.33,1,.68,1)" }
-    );
-    glow.animate(
-      [{ opacity: 0, transform: "translate(-50%,-50%) scale(.85)" }, { opacity: 1, transform: "translate(-50%,-50%) scale(1)" }],
-      { duration: 780, delay: 450, fill: "forwards", easing: "cubic-bezier(.33,1,.68,1)" }
-    );
-    gw.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 550, fill: "forwards", easing: "ease-out" });
-
-    setTimeout(() => { ready = true; }, 1350);
-  }
-  runIntro();
 })();
+</script>
+<script>
+window.addEventListener('wheel', function(e) {
+  if (typeof targetPos !== 'undefined' && targetPos >= 1.95 && e.deltaY > 0) {
+    e.preventDefault();
+    window.parent.postMessage({ type: 'sapphire-exit-down', deltaY: e.deltaY }, '*');
+    return;
+  }
+  if (typeof targetPos !== 'undefined' && targetPos >= 1.95 && e.deltaY < 0) {
+    if (window.parent && window.parent.scrollY > 5) {
+      e.preventDefault();
+      window.parent.postMessage({ type: 'sapphire-exit-up', deltaY: e.deltaY }, '*');
+      return;
+    }
+  }
+}, { passive: false });
 </script>
 </body>
 </html>
-
 
 
 

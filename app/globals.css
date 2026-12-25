@@ -150,3 +150,67 @@ html, body { margin: 0; padding: 0; width: 100%; max-width: 100%; overflow-x: cl
   transform: scale(1.16) !important;
   filter: brightness(1.1) contrast(1.06) saturate(1.08) !important;
 }
+
+/* === Right-to-Left Infinite Luxury Slideshow === */
+@keyframes rtlScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.rtl-marquee {
+  animation: rtlScroll 28s linear infinite;
+  will-change: transform;
+}
+
+.rtl-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* === Smooth View All Gallery Overlay & Staggered Card Animations === */
+@keyframes galleryOverlayIn {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes galleryCardIn {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* === Extra Global Smoothness & Luxury Micro-Interactions === */
+html {
+  scroll-behavior: smooth;
+}
+
+.luxury-hover {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease !important;
+  will-change: transform;
+}
+
+.luxury-hover:hover {
+  transform: translateY(-6px) scale(1.015);
+  box-shadow: 0 22px 46px rgba(36, 28, 20, 0.18), 0 0 0 1px rgba(184, 155, 94, 0.45);
+  border-color: rgba(184, 155, 94, 0.75) !important;
+}
+
+.gallery-card img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.gallery-card:hover img {
+  transform: scale(1.045);
+}

@@ -1,4 +1,6 @@
 ﻿import SapphireJourney from "@/components/SapphireJourney";
+import GalleryWithModal from "@/components/GalleryWithModal";
+import RightToLeftSlideshow from "@/components/RightToLeftSlideshow";
 
 export default function Home() {
   return (
@@ -80,41 +82,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 md:gap-6">
-            {[
-              { img: "/catalog/bridal_set.jpg", title: "Royal Bridal Set", tag: "Wedding Heritage" },
-              { img: "/catalog/solitaire.jpg", title: "Classic Solitaire Ring", tag: "Signature Line" },
-              { img: "/catalog/gold_bands.jpg", title: "22K Gold Bands", tag: "Timeless Craft" },
-              { img: "/catalog/leaf_earrings.jpg", title: "Leaf Drop Earrings", tag: "Festive Edit" },
-              { img: "/catalog/rings_chains.jpg", title: "Rings & Chains Combo", tag: "Daily Luxury" },
-              { img: "/catalog/heart_ring.jpg", title: "Heart Cut Ring", tag: "Gifting Favorite" },
-              { img: "/catalog/mens_rings.jpg", title: "Men's Statement Bands", tag: "Bold Finish" },
-              { img: "/catalog/tray_studs.jpg", title: "Boutique Studs Tray", tag: "Wholesale Picks" },
-              { img: "/catalog/black_studs.jpg", title: "Noir Stone Studs", tag: "Evening Wear" },
-              { img: "/catalog/swirl_ring.jpg", title: "Swirl Solitaire Ring", tag: "Modern Classic" },
-              { img: "/catalog/studs_satin.jpg", title: "Satin Pearl Studs", tag: "Minimalist" },
-              { img: "/catalog/sketch.jpg", title: "Bespoke Sketching", tag: "Custom Orders" },
-            ].map((item) => (
-              <div
-                key={item.title}
-                className="luxury-hover gallery-card group relative overflow-hidden rounded-2xl border border-[#b89b5e]/25 bg-[#F1E9DC]"
-              >
-                <img
-                  src={item.img}
-                  alt={item.title}
-                  className="aspect-[4/5] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#1B140E]/90 via-[#1B140E]/40 to-transparent p-4">
-                  <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#E6CF98]">
-                    {item.tag}
-                  </p>
-                  <p className="mt-0.5 text-sm font-medium text-[#FAF6F0] md:text-base">
-                    {item.title}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+          <GalleryWithModal />
         </div>
       </section>
 
@@ -155,6 +123,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <RightToLeftSlideshow />
 
       {/* 5. Workshop Stats Strip */}
       <section className="w-full bg-[#FAF6F0] px-6 py-16 md:px-14 lg:px-20 border-t border-[#b89b5e]/20">
@@ -293,6 +263,8 @@ export default function Home() {
     </main>
   );
 }
+
+
 
 
 

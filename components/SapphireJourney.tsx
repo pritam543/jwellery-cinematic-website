@@ -1,32 +1,47 @@
 ﻿"use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 
 export default function SapphireJourney() {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      if (e.data?.type === "sapphire-exit-down") {
-        const nextSection = document.getElementById("collections");
-        if (nextSection) {
-          nextSection.scrollIntoView({ behavior: "smooth", block: "start" });
-        } else {
-          window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
+      const data = e.data;
+      if (!data || !data.type) return;
+
+      if (data.type === "sapphire-exit-down") {
+        if (data.target === "reels") {
+          const el = document.getElementById("studio-reels") || document.getElementById("collections");
+          if (el) { el.scrollIntoView({ behavior: "smooth" }); return; }
         }
+        if (data.target === "collections") {
+          const el = document.getElementById("collections");
+          if (el) { el.scrollIntoView({ behavior: "smooth" }); return; }
+        }
+        // 1:1 instant scroll (koi slow/laggy queue nahi)
+        const step = typeof data.deltaY === "number" ? data.deltaY * 1.15 : window.innerHeight * 0.85;
+        window.scrollBy({ top: step, behavior: "instant" as ScrollBehavior });
+      }
+
+      if (data.type === "sapphire-exit-up") {
+        const step = typeof data.deltaY === "number" ? data.deltaY * 1.15 : -window.innerHeight * 0.5;
+        window.scrollBy({ top: step, behavior: "instant" as ScrollBehavior });
       }
     };
+
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
   return (
-    <section className="relative w-full h-screen min-h-[100dvh] overflow-hidden bg-[#0c0a07]">
+    <div className="relative h-screen w-full overflow-hidden bg-[#1F1914]">
       <iframe
+        ref={iframeRef}
         src="/sapheira-journey.html"
-        title="Manik Jewel Creation — Signature Sapphire Journey"
-        className="absolute inset-0 h-full w-full border-0 block"
-        allow="fullscreen"
+        title="Manik Jewel Creation Signature Ring Journey"
+        className="h-full w-full border-0"
       />
-    </section>
+    </div>
   );
 }
-
